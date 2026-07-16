@@ -1,6 +1,8 @@
-/* eslint-env node */
 module.exports = {
 	testEnvironment: 'jsdom',
+	testEnvironmentOptions: {
+		url: 'https://my.origin.net',
+	},
 	rootDir: __dirname,
 
 	collectCoverage: true,

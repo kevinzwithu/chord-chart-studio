@@ -18,11 +18,6 @@ getSongImporterHandlers.mockReturnValue({
 
 beforeEach(() => {
 	testHandler.mockClear();
-	Object.defineProperty(window, 'location', {
-		get() {
-			return { origin: 'https://my.origin.net' };
-		},
-	});
 });
 
 describe('_handleMessage', () => {
@@ -62,12 +57,10 @@ describe('_handleMessage', () => {
 	});
 
 	test('should not call the handler if e.origin !== window.location.origin', () => {
-		Object.defineProperty(window, 'location', {
-			get() {
-				return { origin: 'a different origin' };
-			},
+		const result = _handleMessage({
+			...testEvent,
+			origin: 'https://a.different.origin',
 		});
-		const result = _handleMessage(testEvent);
 
 		expect(result).toBe(false);
 		expect(testHandler).not.toHaveBeenCalled();

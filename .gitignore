@@ -3,11 +3,16 @@ coverage
 **/build/report.html
 .env
 
-# IDE files
-.idea/**/workspace.xml
-.idea/statistic.xml
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
 
-# Macos
+# OS-generated files
 .DS_Store
+Thumbs.db
 
 *storybook.log

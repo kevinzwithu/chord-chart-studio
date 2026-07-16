@@ -63,7 +63,7 @@ var _self =
 						}
 					},
 					getLanguage: function (e) {
-						for (; e; ) {
+						for (; e;) {
 							var n = t.exec(e.className);
 							if (n) return n[1].toLowerCase();
 							e = e.parentElement;
@@ -71,11 +71,11 @@ var _self =
 						return 'none';
 					},
 					setLanguage: function (e, n) {
-						(e.className = e.className.replace(
+						((e.className = e.className.replace(
 							RegExp(t, 'gi'),
 							''
 						)),
-							e.classList.add('language-' + n);
+							e.classList.add('language-' + n));
 					},
 					currentScript: function () {
 						if ('undefined' == typeof document) return null;
@@ -95,7 +95,7 @@ var _self =
 						}
 					},
 					isActive: function (e, n, t) {
-						for (var r = 'no-' + n; e; ) {
+						for (var r = 'no-' + n; e;) {
 							var a = e.classList;
 							if (a.contains(n)) return !0;
 							if (a.contains(r)) return !1;
@@ -160,12 +160,12 @@ var _self =
 						selector:
 							'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code',
 					};
-					M.hooks.run('before-highlightall', r),
+					(M.hooks.run('before-highlightall', r),
 						(r.elements = Array.prototype.slice.apply(
 							r.container.querySelectorAll(r.selector)
 						)),
-						M.hooks.run('before-all-elements-highlight', r);
-					for (var a, i = 0; (a = r.elements[i++]); )
+						M.hooks.run('before-all-elements-highlight', r));
+					for (var a, i = 0; (a = r.elements[i++]);)
 						M.highlightElement(a, !0 === n, r.callback);
 				},
 				highlightElement: function (e, n, t) {
@@ -183,12 +183,12 @@ var _self =
 						code: e.textContent,
 					};
 					function o(e) {
-						(l.highlightedCode = e),
+						((l.highlightedCode = e),
 							M.hooks.run('before-insert', l),
 							(l.element.innerHTML = l.highlightedCode),
 							M.hooks.run('after-highlight', l),
 							M.hooks.run('complete', l),
-							t && t.call(l.element);
+							t && t.call(l.element));
 					}
 					if (
 						(M.hooks.run('before-sanity-check', l),
@@ -205,7 +205,7 @@ var _self =
 					if ((M.hooks.run('before-highlight', l), l.grammar))
 						if (n && u.Worker) {
 							var s = new Worker(M.filename);
-							(s.onmessage = function (e) {
+							((s.onmessage = function (e) {
 								o(e.data);
 							}),
 								s.postMessage(
@@ -214,7 +214,7 @@ var _self =
 										code: l.code,
 										immediateClose: !0,
 									})
-								);
+								));
 						} else o(M.highlight(l.code, l.grammar, l.language));
 					else o(M.util.encode(l.code));
 				},
@@ -287,11 +287,11 @@ var _self =
 													for (
 														E += m.value.length;
 														E <= w;
-
 													)
-														(m = m.next),
+														((m = m.next),
 															(E +=
-																m.value.length);
+																m.value
+																	.length));
 													if (
 														((E -= m.value.length),
 														(y = E),
@@ -306,12 +306,13 @@ var _self =
 																typeof P.value);
 														P = P.next
 													)
-														b++,
+														(b++,
 															(E +=
-																P.value.length);
-													b--,
+																P.value
+																	.length));
+													(b--,
 														(k = n.slice(y, E)),
-														(x.index -= y);
+														(x.index -= y));
 												} else if (!(x = z(p, 0, k, f)))
 													continue;
 												var w = x.index,
@@ -323,10 +324,10 @@ var _self =
 													j > l.reach &&
 													(l.reach = j);
 												var C = m.prev;
-												S &&
+												(S &&
 													((C = I(t, C, S)),
 													(y += S.length)),
-													T(t, C, b);
+													T(t, C, b));
 												var N = new W(
 													o,
 													g ? M.tokenize(L, g) : L,
@@ -342,10 +343,11 @@ var _self =
 														cause: o + ',' + u,
 														reach: j,
 													};
-													e(n, t, r, m.prev, y, _),
+													(e(n, t, r, m.prev, y, _),
 														l &&
 															_.reach > l.reach &&
-															(l.reach = _.reach);
+															(l.reach =
+																_.reach));
 												}
 											}
 										}
@@ -355,8 +357,8 @@ var _self =
 						(function (e) {
 							var n = [],
 								t = e.head.next;
-							for (; t !== e.tail; )
-								n.push(t.value), (t = t.next);
+							for (; t !== e.tail;)
+								(n.push(t.value), (t = t.next));
 							return n;
 						})(a)
 					);
@@ -365,44 +367,44 @@ var _self =
 					all: {},
 					add: function (e, n) {
 						var t = M.hooks.all;
-						(t[e] = t[e] || []), t[e].push(n);
+						((t[e] = t[e] || []), t[e].push(n));
 					},
 					run: function (e, n) {
 						var t = M.hooks.all[e];
 						if (t && t.length)
-							for (var r, a = 0; (r = t[a++]); ) r(n);
+							for (var r, a = 0; (r = t[a++]);) r(n);
 					},
 				},
 				Token: W,
 			};
 		function W(e, n, t, r) {
-			(this.type = e),
+			((this.type = e),
 				(this.content = n),
 				(this.alias = t),
-				(this.length = 0 | (r || '').length);
+				(this.length = 0 | (r || '').length));
 		}
 		function z(e, n, t, r) {
 			e.lastIndex = n;
 			var a = e.exec(t);
 			if (a && r && a[1]) {
 				var i = a[1].length;
-				(a.index += i), (a[0] = a[0].slice(i));
+				((a.index += i), (a[0] = a[0].slice(i)));
 			}
 			return a;
 		}
 		function i() {
 			var e = { value: null, prev: null, next: null },
 				n = { value: null, prev: e, next: null };
-			(e.next = n), (this.head = e), (this.tail = n), (this.length = 0);
+			((e.next = n), (this.head = e), (this.tail = n), (this.length = 0));
 		}
 		function I(e, n, t) {
 			var r = n.next,
 				a = { value: t, prev: n, next: r };
-			return (n.next = a), (r.prev = a), e.length++, a;
+			return ((n.next = a), (r.prev = a), e.length++, a);
 		}
 		function T(e, n, t) {
 			for (var r = n.next, a = 0; a < t && r !== e.tail; a++) r = r.next;
-			((n.next = r).prev = n), (e.length -= a);
+			(((n.next = r).prev = n), (e.length -= a));
 		}
 		if (
 			((u.Prism = M),
@@ -426,11 +428,11 @@ var _self =
 						language: t,
 					},
 					i = e.alias;
-				i &&
+				(i &&
 					(Array.isArray(i)
 						? Array.prototype.push.apply(a.classes, i)
 						: a.classes.push(i)),
-					M.hooks.run('wrap', a);
+					M.hooks.run('wrap', a));
 				var l = '';
 				for (var o in a.attributes)
 					l +=
@@ -465,10 +467,10 @@ var _self =
 									t = n.language,
 									r = n.code,
 									a = n.immediateClose;
-								u.postMessage(
+								(u.postMessage(
 									M.highlight(r, M.languages[t], t)
 								),
-									a && u.close();
+									a && u.close());
 							},
 							!1
 						)),
@@ -493,9 +495,9 @@ var _self =
 		}
 		return M;
 	})(_self);
-'undefined' != typeof module && module.exports && (module.exports = Prism),
-	'undefined' != typeof global && (global.Prism = Prism);
-(Prism.languages.markup = {
+('undefined' != typeof module && module.exports && (module.exports = Prism),
+	'undefined' != typeof global && (global.Prism = Prism));
+((Prism.languages.markup = {
 	comment: { pattern: /<!--(?:(?!<!--)[\s\S])*?-->/, greedy: !0 },
 	prolog: { pattern: /<\?[\s\S]+?\?>/, greedy: !0 },
 	doctype: {
@@ -558,12 +560,12 @@ var _self =
 	Object.defineProperty(Prism.languages.markup.tag, 'addInlined', {
 		value: function (a, e) {
 			var s = {};
-			(s['language-' + e] = {
+			((s['language-' + e] = {
 				pattern: /(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,
 				lookbehind: !0,
 				inside: Prism.languages[e],
 			}),
-				(s.cdata = /^<!\[CDATA\[|\]\]>$/i);
+				(s.cdata = /^<!\[CDATA\[|\]\]>$/i));
 			var t = {
 				'included-cdata': {
 					pattern: /<!\[CDATA\[[\s\S]*?\]\]>/i,
@@ -575,7 +577,7 @@ var _self =
 				inside: Prism.languages[e],
 			};
 			var n = {};
-			(n[a] = {
+			((n[a] = {
 				pattern: RegExp(
 					'(<__[^>]*>)(?:<!\\[CDATA\\[(?:[^\\]]|\\](?!\\]>))*\\]\\]>|(?!<!\\[CDATA\\[)[^])*?(?=</__>)'.replace(
 						/__/g,
@@ -589,7 +591,7 @@ var _self =
 				greedy: !0,
 				inside: t,
 			}),
-				Prism.languages.insertBefore('markup', 'cdata', n);
+				Prism.languages.insertBefore('markup', 'cdata', n));
 		},
 	}),
 	Object.defineProperty(Prism.languages.markup.tag, 'addAttribute', {
@@ -630,11 +632,11 @@ var _self =
 	(Prism.languages.xml = Prism.languages.extend('markup', {})),
 	(Prism.languages.ssml = Prism.languages.xml),
 	(Prism.languages.atom = Prism.languages.xml),
-	(Prism.languages.rss = Prism.languages.xml);
+	(Prism.languages.rss = Prism.languages.xml));
 !(function (s) {
 	var e =
 		/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;
-	(s.languages.css = {
+	((s.languages.css = {
 		comment: /\/\*[\s\S]*?\*\//,
 		atrule: {
 			pattern: /@[\w-](?:[^;{\s]|\s+(?![\s{]))*(?:;|(?=\s*\{))/,
@@ -687,7 +689,7 @@ var _self =
 		},
 		punctuation: /[(){};:,]/,
 	}),
-		(s.languages.css.atrule.inside.rest = s.languages.css);
+		(s.languages.css.atrule.inside.rest = s.languages.css));
 	var t = s.languages.markup;
 	t && (t.tag.addInlined('style', 'css'), t.tag.addAttribute('style', 'css'));
 })(Prism);

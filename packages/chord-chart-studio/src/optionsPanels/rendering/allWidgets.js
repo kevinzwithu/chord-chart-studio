@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 export default {
 	widgetsOrder: ['editorPreferences', 'key', 'preferences', 'layout'],
 

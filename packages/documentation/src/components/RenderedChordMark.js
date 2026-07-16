@@ -9,7 +9,6 @@ const RenderedChordMark = ({ src, title = undefined, options }) => {
 	let rendered;
 
 	if (ExecutionEnvironment.canUseDOM) {
-		// eslint-disable-next-line no-undef
 		const { parseSong, renderSong } = require('chord-mark');
 
 		const parsed = parseSong(src);

@@ -11,7 +11,6 @@ const TabbedChordMark = ({ src, srcLines, renderLines, options }) => {
 	let renderSnippet;
 
 	if (ExecutionEnvironment.canUseDOM) {
-		// eslint-disable-next-line no-undef
 		const { parseSong, renderSong } = require('chord-mark');
 
 		const parsed = parseSong(src);

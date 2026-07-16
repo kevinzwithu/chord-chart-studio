@@ -24,7 +24,6 @@ export function renderAsHtml(
 	return render(songTxt, renderOptions, useChartFormat, 'html');
 }
 
-// eslint-disable-next-line complexity
 function render(songTxt, renderOptions, useChartFormat, outputFormat) {
 	if (useChartFormat) {
 		switch (renderOptions.chartFormat) {

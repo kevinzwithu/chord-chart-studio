@@ -1,4 +1,3 @@
-/* eslint-env node */
 const packageJson = require('../../package.json');
 const cmPackageJson = require('../../../../node_modules/chord-mark/package.json');
 const fs = require('fs');

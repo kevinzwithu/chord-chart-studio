@@ -2,11 +2,11 @@ Source code:
 
 ---------- Result ------------
 
-            Physical :  7129
-              Source :  5924
-             Comment :  173
- Single-line comment :  80
-       Block comment :  93
+            Physical :  7134
+              Source :  5932
+             Comment :  170
+ Single-line comment :  79
+       Block comment :  91
                Mixed :  14
  Empty block comment :  0
                Empty :  1046
@@ -20,11 +20,11 @@ Tests:
 
 ---------- Result ------------
 
-            Physical :  7338
-              Source :  6025
-             Comment :  69
+            Physical :  7328
+              Source :  6018
+             Comment :  66
  Single-line comment :  62
-       Block comment :  7
+       Block comment :  4
                Mixed :  11
  Empty block comment :  0
                Empty :  1255
@@ -38,11 +38,11 @@ Total:
 
 ---------- Result ------------
 
-            Physical :  14467
-              Source :  11949
-             Comment :  242
- Single-line comment :  142
-       Block comment :  100
+            Physical :  14462
+              Source :  11950
+             Comment :  236
+ Single-line comment :  141
+       Block comment :  95
                Mixed :  25
  Empty block comment :  0
                Empty :  2301

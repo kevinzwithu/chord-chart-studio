@@ -7,7 +7,6 @@ const ChordMarkBlock = ({ content }) => {
 				<pre className={'chordMarkBlock cmTheme-dark1'}>
 					<code
 						className={'chordMarkBlockLines'}
-						/* eslint-disable-next-line jam3/no-sanitizer-with-danger */
 						dangerouslySetInnerHTML={{
 							__html: content,
 						}}

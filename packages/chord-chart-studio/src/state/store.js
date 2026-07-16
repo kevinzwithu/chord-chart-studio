@@ -1,7 +1,10 @@
 import _defaultsDeep from 'lodash/defaultsDeep';
 
-import { createStore as createReduxStore, applyMiddleware } from 'redux';
-import { composeWithDevTools } from 'redux-devtools-extension';
+import {
+	createStore as createReduxStore,
+	applyMiddleware,
+	compose,
+} from 'redux';
 import thunkMiddleware from 'redux-thunk';
 
 import { loadState, saveState } from './localStorage';
@@ -11,6 +14,11 @@ import seed from './seed';
 let store;
 
 export function createStore() {
+	const composeWithDevTools =
+		typeof window !== 'undefined' &&
+		window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+			? window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__
+			: compose;
 	const storeEnhancers = composeWithDevTools(
 		applyMiddleware(thunkMiddleware)
 	);

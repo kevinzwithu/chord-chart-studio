@@ -14,7 +14,6 @@ describe('ErrorBoundary', () => {
 		}
 
 		// Don't do this at home!! Prevent the thrown error to be output in the console
-		/* eslint-disable no-console */
 		const consoleLogError = console.error;
 		console.error = () => {};
 
@@ -28,7 +27,6 @@ describe('ErrorBoundary', () => {
 		getByText(/This is bad/);
 
 		console.error = consoleLogError;
-		/* eslint-enable no-console */
 	});
 
 	test('Should display the children if no error', () => {

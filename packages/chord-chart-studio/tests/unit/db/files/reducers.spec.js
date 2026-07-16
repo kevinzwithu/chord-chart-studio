@@ -1,4 +1,3 @@
-/* eslint max-lines: off */
 import deepFreeze from 'deep-freeze';
 
 jest.mock('uuid');
