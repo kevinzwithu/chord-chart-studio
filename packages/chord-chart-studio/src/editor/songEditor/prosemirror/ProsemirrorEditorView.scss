@@ -1,8 +1,8 @@
 @use '../../../../scss/abstract';
-@use "../../../../scss/abstract/mixins/colorVariations";
-@use "../../../../scss/abstract/mixins/themify";
-@use "../../../../scss/abstract/spacings";
-@use "../../../../scss/abstract/typography";
+@use '../../../../scss/abstract/mixins/colorVariations';
+@use '../../../../scss/abstract/mixins/themify';
+@use '../../../../scss/abstract/spacings';
+@use '../../../../scss/abstract/typography';
 
 $themes: (
 	light: (),

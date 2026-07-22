@@ -1,7 +1,7 @@
 @use '../../../../scss/abstract';
-@use "../../../../scss/abstract/mixins/colorVariations";
-@use "../../../../scss/abstract/mixins/fontSize";
-@use "../../../../scss/abstract/mixins/themify";
+@use '../../../../scss/abstract/mixins/colorVariations';
+@use '../../../../scss/abstract/mixins/fontSize';
+@use '../../../../scss/abstract/mixins/themify';
 
 $themes: (
 	light: (),

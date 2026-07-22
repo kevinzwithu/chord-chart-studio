@@ -1,9 +1,9 @@
 @use '../../../../../scss/abstract';
 @use '../_themes.scss';
-@use "../../../../../scss/abstract/mixins/fontSize";
-@use "../../../../../scss/abstract/mixins/themify";
-@use "../../../../../scss/abstract/spacings";
-@use "../../../../../scss/abstract/typography";
+@use '../../../../../scss/abstract/mixins/fontSize';
+@use '../../../../../scss/abstract/mixins/themify';
+@use '../../../../../scss/abstract/spacings';
+@use '../../../../../scss/abstract/typography';
 
 .sb-optionsGroup {
 	padding-top: spacings.$spacer-medium;
@@ -16,7 +16,8 @@
 .sb-optionsGroup-title {
 	user-select: none;
 
-	padding: spacings.$spacer-tiny spacings.$spacer-small spacings.$spacer-tiny spacings.$spacer-tiny;
+	padding: spacings.$spacer-tiny spacings.$spacer-small spacings.$spacer-tiny
+		spacings.$spacer-tiny;
 
 	@include fontSize.font-size(normal);
 	font-weight: typography.$weight-bold;

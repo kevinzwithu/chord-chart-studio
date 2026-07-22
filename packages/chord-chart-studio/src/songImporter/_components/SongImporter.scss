@@ -1,8 +1,8 @@
 @use '../../../scss/abstract';
 @use '../themes';
-@use "../../../scss/abstract/mixins/fontSize";
-@use "../../../scss/abstract/mixins/themify";
-@use "../../../scss/abstract/typography";
+@use '../../../scss/abstract/mixins/fontSize';
+@use '../../../scss/abstract/mixins/themify';
+@use '../../../scss/abstract/typography';
 
 .sim-SongImporterModal_Container {
 	position: absolute;

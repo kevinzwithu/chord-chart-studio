@@ -1,8 +1,8 @@
 @use 'abstract';
-@use "abstract/mixins/colorVariations";
-@use "abstract/mixins/fontSize";
-@use "abstract/mixins/themify";
-@use "abstract/typography";
+@use 'abstract/mixins/colorVariations';
+@use 'abstract/mixins/fontSize';
+@use 'abstract/mixins/themify';
+@use 'abstract/typography';
 
 $themes: (
 	light: (),
@@ -86,7 +86,8 @@ body {
 @supports (scrollbar-color: white black) {
 	* {
 		@include themify.themify($themes) {
-			scrollbar-color: themify.themed('scrollbar-thumb') themify.themed('scrollbar-bg');
+			scrollbar-color: themify.themed('scrollbar-thumb')
+				themify.themed('scrollbar-bg');
 		}
 		scrollbar-width: thin;
 	}

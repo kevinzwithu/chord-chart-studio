@@ -54,9 +54,7 @@ function VersionInfo() {
 						<p>
 							本项目 fork 自 Christophe Noël 创建的{' '}
 							<a
-								href={
-									'https://chord-chart-studio.netlify.app/'
-								}
+								href={'https://chord-chart-studio.netlify.app/'}
 								target={'_blank'}
 								rel={'noreferrer'}
 							>

@@ -1,6 +1,6 @@
 @use '../../../scss/abstract';
-@use "../../../scss/abstract/mixins/colorVariations";
-@use "../../../scss/abstract/mixins/themify";
+@use '../../../scss/abstract/mixins/colorVariations';
+@use '../../../scss/abstract/mixins/themify';
 
 $themes: (
 	light: (),
@@ -18,7 +18,10 @@ $themes: (
 		button-secondary-txt: colorVariations.cv(dark-secondary, dark10),
 		button-secondary-txtHover: colorVariations.cv(dark-secondary, dark20),
 		button-secondary-txtActive: colorVariations.cv(dark-primary),
-		button-secondary-txtDisabled: colorVariations.cv(dark-secondary, light10),
+		button-secondary-txtDisabled: colorVariations.cv(
+				dark-secondary,
+				light10
+			),
 		button-secondary-bg: colorVariations.cv(dark-foreground, dark30),
 		button-secondary-bgHover: colorVariations.cv(dark-foreground, dark20),
 		button-secondary-bgActive: colorVariations.cv(dark-foreground, dark10),

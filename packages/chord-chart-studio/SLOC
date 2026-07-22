@@ -2,17 +2,17 @@ Source code:
 
 ---------- Result ------------
 
-            Physical :  7134
-              Source :  5932
-             Comment :  170
- Single-line comment :  79
+            Physical :  7594
+              Source :  6353
+             Comment :  175
+ Single-line comment :  84
        Block comment :  91
-               Mixed :  14
+               Mixed :  18
  Empty block comment :  0
-               Empty :  1046
+               Empty :  1084
                To Do :  0
 
-Number of files read :  164
+Number of files read :  166
 
 ----------------------------
 
@@ -20,17 +20,17 @@ Tests:
 
 ---------- Result ------------
 
-            Physical :  7328
-              Source :  6018
-             Comment :  66
- Single-line comment :  62
+            Physical :  7446
+              Source :  6114
+             Comment :  67
+ Single-line comment :  63
        Block comment :  4
-               Mixed :  11
+               Mixed :  12
  Empty block comment :  0
-               Empty :  1255
+               Empty :  1277
                To Do :  0
 
-Number of files read :  67
+Number of files read :  68
 
 ----------------------------
 
@@ -38,17 +38,17 @@ Total:
 
 ---------- Result ------------
 
-            Physical :  14462
-              Source :  11950
-             Comment :  236
- Single-line comment :  141
+            Physical :  15040
+              Source :  12467
+             Comment :  242
+ Single-line comment :  147
        Block comment :  95
-               Mixed :  25
+               Mixed :  30
  Empty block comment :  0
-               Empty :  2301
+               Empty :  2361
                To Do :  0
 
-Number of files read :  231
+Number of files read :  234
 
 ----------------------------
 

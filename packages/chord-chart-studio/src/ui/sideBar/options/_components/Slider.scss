@@ -1,9 +1,9 @@
 @use '../../../../../scss/abstract';
 @use '../_themes.scss';
-@use "../../../../../scss/abstract/mixins/fontSize";
-@use "../../../../../scss/abstract/mixins/inputRange";
-@use "../../../../../scss/abstract/mixins/themify";
-@use "../../../../../scss/abstract/spacings";
+@use '../../../../../scss/abstract/mixins/fontSize';
+@use '../../../../../scss/abstract/mixins/inputRange';
+@use '../../../../../scss/abstract/mixins/themify';
+@use '../../../../../scss/abstract/spacings';
 
 .sb-optionSlider {
 	display: flex;
@@ -11,7 +11,8 @@
 
 	@include fontSize.font-size(small);
 
-	padding: spacings.$spacer-tiny spacings.$spacer-small-plus spacings.$spacer-tiny spacings.$spacer-small;
+	padding: spacings.$spacer-tiny spacings.$spacer-small-plus
+		spacings.$spacer-tiny spacings.$spacer-small;
 
 	@include themify.themify(themes.$themes) {
 		border-bottom: 1px dotted themify.themed('option-border');

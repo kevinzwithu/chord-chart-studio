@@ -20,9 +20,7 @@ describe('getUploadedFile', () => {
 	});
 
 	test('Should reject a Promise if called with an empty file list', () => {
-		return getUploadedFile([]).catch((e) =>
-			expect(e).toBe('未选择文件。')
-		);
+		return getUploadedFile([]).catch((e) => expect(e).toBe('未选择文件。'));
 	});
 
 	test('Should reject a Promise if called with a file too big', () => {
