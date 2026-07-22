@@ -1,15 +1,17 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/spacings";
 
 $themes: (
 	light: (),
 	dark: (
-		editorPreview-txt: cv(dark-foreground, dark10),
+		editorPreview-txt: colorVariations.cv(dark-foreground, dark10),
 	),
 );
 
 .editorPreview {
 	box-sizing: border-box;
-	padding: $spacer-tiny;
+	padding: spacings.$spacer-tiny;
 	min-height: 100%;
 }
 

@@ -1,4 +1,10 @@
+@use "../colors";
+
 // Source: https://www.sitepoint.com/managing-color-values-with-sass/
+
+@use 'sass:color';
+@use 'sass:map';
+@use 'sass:meta';
 
 // Store the different functions which could alter colors:
 // 1 Key is shorthand to be used in partials, value is map.
@@ -54,11 +60,11 @@ $variations: (
 
 @function color-variation($color, $variation: false) {
 	// Correctly set $color variable:
-	@if map-has-key($colors, $color) {
+	@if map.has-key(colors.$colors, $color) {
 		// $color is in $colors, set variable = map-value
-		$color: map-get($colors, $color);
+		$color: map.get(colors.$colors, $color);
 	} @else {
-		@if type-of($color) != color {
+		@if meta.type-of($color) != color {
 			// $color is not in $color and $color is not a color
 			@error "Invalid color name: `#{$color}`.";
 		}
@@ -66,22 +72,27 @@ $variations: (
 	}
 
 	@if $variation {
-		@if not map-has-key($variations, $variation) {
+		@if not map.has-key($variations, $variation) {
 			// variation is not in $variations
 			@error "Invalid $variation: `#{$variation}`.";
 		} @else {
 			// make it easier to deal with nested map
-			$this-variation: map-get($variations, $variation);
+			$this-variation: map.get($variations, $variation);
 			// $function = function name
-			$function: map-get($this-variation, function);
-			// $args = $colors
-			$args: $color;
-			@if map-get($this-variation, parameters) {
-				// $args = $colors, $parameters
-				$args: join($args, map-get($this-variation, parameters));
+			$function: map.get($this-variation, function);
+			$parameters: map.get($this-variation, parameters);
+
+			@if $function == lighten {
+				@return color.adjust($color, $lightness: $parameters);
+			} @else if $function == darken {
+				@return color.adjust($color, $lightness: -$parameters);
+			} @else if $function == rgba {
+				@return color.change($color, $alpha: $parameters);
+			} @else if $function == grayscale {
+				@return color.grayscale($color);
+			} @else if $function == mix {
+				@return color.mix($color, white, 80%);
 			}
-			//@return $args;
-			@return call(get-function($function), $args...);
 		}
 	}
 	// no $variation, just return $color

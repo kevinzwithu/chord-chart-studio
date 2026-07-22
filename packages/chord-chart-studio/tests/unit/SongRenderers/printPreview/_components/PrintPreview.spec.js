@@ -120,6 +120,40 @@ describe('PrintPreview', () => {
 	});
 
 	describe('Formatting options', () => {
+		test('Should only enable print colors when requested', async () => {
+			let result = {};
+
+			await act(async () => {
+				result = render(<PrintPreview {...props} />);
+			});
+
+			const preview = result.getByTestId('printPreview');
+			expect(preview).not.toHaveClass('cmTheme-print--color');
+			expect(preview).not.toHaveClass('cmTheme-print--palette1');
+
+			await act(async () => {
+				result.rerender(
+					<PrintPreview {...props} printInColor={true} />
+				);
+			});
+
+			expect(preview).toHaveClass('cmTheme-print--color');
+			expect(preview).toHaveClass('cmTheme-print--palette1');
+
+			await act(async () => {
+				result.rerender(
+					<PrintPreview
+						{...props}
+						printInColor={true}
+						highlightColorScheme={'palette6'}
+					/>
+				);
+			});
+
+			expect(preview).toHaveClass('cmTheme-print--palette6');
+			expect(preview).not.toHaveClass('cmTheme-print--palette1');
+		});
+
 		test('Should add relevant classes to support formatting options', async () => {
 			let result = {};
 

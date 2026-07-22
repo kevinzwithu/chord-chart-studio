@@ -1,9 +1,11 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/spacings";
 
 $themes: (
 	light: (),
 	dark: (
-		playRenderer-bg: cv(dark-secondary),
+		playRenderer-bg: colorVariations.cv(dark-secondary),
 	),
 );
 
@@ -34,23 +36,23 @@ $themes: (
 
 .playRenderer--columns-1 {
 	column-count: 1;
-	padding: $spacer-small;
+	padding: spacings.$spacer-small;
 }
 .playRenderer--columns-2 {
 	column-count: 2;
 	column-fill: auto;
 	height: 100%;
-	padding: $spacer-small;
+	padding: spacings.$spacer-small;
 }
 .playRenderer--columns-3 {
 	column-count: 3;
 	column-fill: auto;
 	height: 100%;
-	padding: $spacer-small;
+	padding: spacings.$spacer-small;
 }
 .playRenderer--columns-4 {
 	column-count: 4;
 	column-fill: auto;
 	height: 100%;
-	padding: $spacer-small;
+	padding: spacings.$spacer-small;
 }

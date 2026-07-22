@@ -39,15 +39,15 @@ const isTextFile = (file) =>
 	file.type.indexOf('text') === 0 || file.type.length === 0;
 
 const getFileTooBigMsg = (actualSize) =>
-	'The selected file is too big: ' +
+	'所选文件过大：' +
 	filesize(actualSize, { round: 0 }) +
-	' (maximum allowed file size is ' +
+	'（允许的最大文件大小为 ' +
 	filesize(maxFileSizeBytes, { round: 0 }) +
-	').';
+	'）。';
 
 const getWrongFileTypeMsg = (file) =>
-	'Cannot import file of type ' + file.type + '.';
+	'无法导入类型为 ' + file.type + ' 的文件。';
 
-const getNoFileSelectedMsg = () => 'No file selected.';
+const getNoFileSelectedMsg = () => '未选择文件。';
 
 export default getUploadedFile;

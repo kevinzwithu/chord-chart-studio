@@ -26,7 +26,7 @@ describe('Editor', () => {
 	test('should survive empty file list', () => {
 		const { queryByText } = render(withStore(<Editor />));
 
-		queryByText('New');
+		queryByText('新建');
 	});
 
 	describe('Editor modes', () => {

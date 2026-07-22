@@ -12,7 +12,7 @@ function Versions() {
 				<br />
 				ChordSymbol {versions['chord-symbol']} <br />
 				ChordMark {versions['chord-mark']} <br />
-				Logo by{' '}
+				标志设计：{' '}
 				<a
 					href={'https://spelling-bee-assistant.app/'}
 					target={'_blank'}

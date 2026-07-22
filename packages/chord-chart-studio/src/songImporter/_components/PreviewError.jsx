@@ -7,18 +7,16 @@ function PreviewError(props) {
 	return (
 		<div className={'sim-Preview_Error'}>
 			<p>
-				There was an error when trying to parse the song in the
-				specified input format ({inputFormat}).
+				使用指定的输入格式（{inputFormat}）解析歌曲时出错。
 				<br />
-				Please correct the input or try another format.
+				请修正输入内容或尝试其他格式。
 				<br />
-				The error was:
+				错误详情：
 			</p>
 			<p>&quot;{error}&quot;</p>
 			<p>
-				Hint: most of the time, this is related to an unclosed
-				&quot;[&quot; or &quot;&#123;&quot; or an unsupported ChordPro
-				directive
+				提示：这通常是由未闭合的 &quot;[&quot;、&quot;&#123;&quot;
+				或不受支持的 ChordPro 指令引起的
 			</p>
 		</div>
 	);

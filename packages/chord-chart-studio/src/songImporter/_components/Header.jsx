@@ -10,7 +10,7 @@ const Header = ({
 	content,
 	error,
 }) => {
-	const headerTitle = title ? 'Import "' + title + '"' : 'Import song';
+	const headerTitle = title ? '导入“' + title + '”' : '导入歌曲';
 
 	const doImport = () => {
 		importFile(title || '[untitled]', chordMarkContent);
@@ -25,7 +25,7 @@ const Header = ({
 					buttonName={'cancel'}
 					type={'secondary'}
 				>
-					CANCEL
+					取消
 				</Button>
 				<Button
 					onClick={doImport}
@@ -33,7 +33,7 @@ const Header = ({
 					type={'primary'}
 					isDisabled={content === '' || error !== ''}
 				>
-					IMPORT
+					导入
 				</Button>
 			</div>
 		</div>

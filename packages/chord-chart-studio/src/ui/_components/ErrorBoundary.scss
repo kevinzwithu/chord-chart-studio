@@ -1,5 +1,6 @@
-@import '../../../scss/abstract';
+@use '../../../scss/abstract';
+@use "../../../scss/abstract/spacings";
 
 .ErrorBoundary {
-	padding: $spacer-medium;
+	padding: spacings.$spacer-medium;
 }

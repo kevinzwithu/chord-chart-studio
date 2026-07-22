@@ -20,7 +20,7 @@ function Input(props) {
 		<>
 			<div className={'sim-Input_Header'}>
 				<Icon iconName={'arrow_drop_down'} />
-				Copy/paste below
+				在下方复制/粘贴
 				<Icon iconName={'arrow_drop_down'} />
 			</div>
 			<textarea

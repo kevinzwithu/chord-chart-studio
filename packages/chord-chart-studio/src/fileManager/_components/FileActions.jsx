@@ -17,37 +17,37 @@ function FileActions(props) {
 	const allActions = [
 		{
 			icon: 'upload',
-			text: 'Import',
+			text: '导入',
 			action: startImport,
 			isDisabled: false,
 		},
 		{
 			icon: 'add_circle',
-			text: 'New',
+			text: '新建',
 			action: createFile,
 			isDisabled: false,
 		},
 		{
 			icon: 'create',
-			text: 'Rename',
+			text: '重命名',
 			action: enableRename,
 			isDisabled: !selected,
 		},
 		{
 			icon: 'delete',
-			text: 'Delete',
+			text: '删除',
 			action: deleteFile,
 			isDisabled: !selected,
 		},
 		{
 			icon: 'print',
-			text: 'Print',
+			text: '打印',
 			action: printFile,
 			isDisabled: !selected,
 		},
 		{
 			icon: 'download',
-			text: 'Export',
+			text: '导出',
 			action: exportAsText,
 			isDisabled: !selected,
 		},

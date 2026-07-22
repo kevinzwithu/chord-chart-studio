@@ -1,5 +1,5 @@
 //const CCSUrl = 'http://localhost:5173/';
-const CCSUrl = 'https://chord-chart-studio.netlify.app/app';
+const CCSUrl = 'https://chord-chart-studio.netlify.app/';
 
 export default function sendToChordChartsStudio(message) {
 	console.log('sendToChordChartsStudio');

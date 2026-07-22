@@ -57,7 +57,7 @@ describe('SongImporter', () => {
 		test('should display title if defined', () => {
 			const { getByText } = render(<SongImporter {...props} />);
 
-			expect(getByText('Import "myTitle"')).toBeInTheDocument();
+			expect(getByText('导入“myTitle”')).toBeInTheDocument();
 		});
 
 		test('should display generic title otherwise if defined', () => {
@@ -65,14 +65,14 @@ describe('SongImporter', () => {
 				<SongImporter {...props} title={''} />
 			);
 
-			expect(getByText('Import song')).toBeInTheDocument();
+			expect(getByText('导入歌曲')).toBeInTheDocument();
 		});
 	});
 
 	describe('Cancel button', () => {
 		test('Should call cancelImport()', () => {
 			const { getByText } = render(<SongImporter {...props} />);
-			const cancelBtn = getByText('CANCEL');
+			const cancelBtn = getByText('取消');
 
 			cancelBtn.click();
 
@@ -85,7 +85,7 @@ describe('SongImporter', () => {
 			const { getByText } = render(
 				<SongImporter {...props} content={''} />
 			);
-			const importBtn = getByText('IMPORT');
+			const importBtn = getByText('导入');
 			expect(importBtn).toBeInTheDocument();
 
 			importBtn.click();
@@ -99,7 +99,7 @@ describe('SongImporter', () => {
 				throw new Error('Parsing Error');
 			});
 			const { getByText } = render(<SongImporter {...props} />);
-			const importBtn = getByText('IMPORT');
+			const importBtn = getByText('导入');
 			expect(importBtn).toBeInTheDocument();
 
 			importBtn.click();
@@ -110,7 +110,7 @@ describe('SongImporter', () => {
 
 		test('should call importFile() with content and title', () => {
 			const { getByText } = render(<SongImporter {...props} />);
-			const importBtn = getByText('IMPORT');
+			const importBtn = getByText('导入');
 			expect(importBtn).toBeInTheDocument();
 
 			importBtn.click();
@@ -122,7 +122,7 @@ describe('SongImporter', () => {
 			const { getByText } = render(
 				<SongImporter {...props} title={''} />
 			);
-			const importBtn = getByText('IMPORT');
+			const importBtn = getByText('导入');
 			expect(importBtn).toBeInTheDocument();
 
 			importBtn.click();
@@ -179,10 +179,10 @@ describe('SongImporter', () => {
 			const { getByLabelText, rerender } = render(
 				<SongImporter {...props} inputFormat={'auto'} />
 			);
-			const auto = getByLabelText('Detect');
-			const chordpro = getByLabelText('Bracketed chords (ChordPro)');
+			const auto = getByLabelText('自动检测');
+			const chordpro = getByLabelText('括号和弦（ChordPro）');
 			const chordsOverLyrics = getByLabelText(
-				'Chords over lyrics (Ultimate Guitar...)'
+				'歌词上方和弦（Ultimate Guitar…）'
 			);
 
 			expect(auto).toBeChecked();
@@ -209,10 +209,10 @@ describe('SongImporter', () => {
 			const { getByLabelText } = render(
 				<SongImporter {...props} isFromWeb={true} />
 			);
-			const auto = getByLabelText('Detect');
-			const chordpro = getByLabelText('Bracketed chords (ChordPro)');
+			const auto = getByLabelText('自动检测');
+			const chordpro = getByLabelText('括号和弦（ChordPro）');
 			const chordsOverLyrics = getByLabelText(
-				'Chords over lyrics (Ultimate Guitar...)'
+				'歌词上方和弦（Ultimate Guitar…）'
 			);
 
 			expect(auto).not.toBeDisabled();
@@ -241,7 +241,7 @@ describe('SongImporter', () => {
 			file.text = () => Promise.resolve('myFileContent');
 
 			const { getByLabelText } = render(<SongImporter {...props} />);
-			const fileInput = getByLabelText('Select File');
+			const fileInput = getByLabelText('选择文件');
 
 			await userEvent.upload(fileInput, file);
 
@@ -260,7 +260,7 @@ describe('SongImporter', () => {
 			file.text = () => Promise.reject('Parsing Error!');
 
 			const { getByLabelText } = render(<SongImporter {...props} />);
-			const fileInput = getByLabelText('Select File');
+			const fileInput = getByLabelText('选择文件');
 
 			await userEvent.upload(fileInput, file);
 

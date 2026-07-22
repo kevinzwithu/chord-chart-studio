@@ -8,7 +8,11 @@ import { renderAsHtml } from '../../../core/renderSong';
 import AllPages from './AllPages';
 
 function PrintPreview(props) {
-	const { selectedFile } = props;
+	const {
+		selectedFile,
+		printInColor = false,
+		highlightColorScheme = 'palette1',
+	} = props;
 
 	const renderOptions = _pick(props, [
 		'transposeValue',
@@ -28,6 +32,10 @@ function PrintPreview(props) {
 	const allLines = rendered.match(/(<p.*?>.*?<\/p>)/gm);
 
 	const classNames = ['printPreview', 'cmTheme-print'];
+	if (printInColor) {
+		classNames.push('cmTheme-print--color');
+		classNames.push(`cmTheme-print--${highlightColorScheme}`);
+	}
 
 	return (
 		<div className={classNames.join(' ')} data-testid={'printPreview'}>
@@ -50,6 +58,15 @@ PrintPreview.propTypes = {
 	columnBreakOnSection: PropTypes.bool.isRequired,
 	documentSize: PropTypes.string,
 	documentMargins: PropTypes.number.isRequired,
+	printInColor: PropTypes.bool,
+	highlightColorScheme: PropTypes.oneOf([
+		'palette1',
+		'palette2',
+		'palette3',
+		'palette4',
+		'palette5',
+		'palette6',
+	]),
 	fontSize: PropTypes.number.isRequired,
 };
 

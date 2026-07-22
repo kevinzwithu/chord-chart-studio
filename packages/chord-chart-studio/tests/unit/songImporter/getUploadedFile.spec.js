@@ -21,7 +21,7 @@ describe('getUploadedFile', () => {
 
 	test('Should reject a Promise if called with an empty file list', () => {
 		return getUploadedFile([]).catch((e) =>
-			expect(e).toBe('No file selected.')
+			expect(e).toBe('未选择文件。')
 		);
 	});
 
@@ -30,7 +30,7 @@ describe('getUploadedFile', () => {
 
 		return getUploadedFile(fileList).catch((e) =>
 			expect(e).toBe(
-				'The selected file is too big: 52 kB (maximum allowed file size is 51 kB).'
+				'所选文件过大：52 kB（允许的最大文件大小为 51 kB）。'
 			)
 		);
 	});
@@ -39,7 +39,7 @@ describe('getUploadedFile', () => {
 		fileList[0].type = 'image';
 
 		return getUploadedFile(fileList).catch((e) =>
-			expect(e).toBe('Cannot import file of type image.')
+			expect(e).toBe('无法导入类型为 image 的文件。')
 		);
 	});
 

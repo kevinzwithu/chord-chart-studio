@@ -21,7 +21,7 @@ class ErrorBoundary extends React.Component {
 		if (this.state.errorInfo) {
 			return (
 				<div className={'ErrorBoundary'}>
-					<h2>Something went wrong</h2>
+					<h2>出现错误</h2>
 					<details style={{ whiteSpace: 'pre-wrap' }} open={true}>
 						{this.state.error && this.state.error.toString()}
 						<br />

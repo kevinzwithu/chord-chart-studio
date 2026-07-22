@@ -23,7 +23,7 @@ function EditorLayout(props) {
 			<div className={'songEditor-headers'}>
 				<div className={'songEditor-sourceHeader'}>
 					<Icon iconName={'arrow_drop_down'} />
-					ChordMark source (
+					ChordMark 源文件（
 					<a
 						href={
 							'https://chordmark.netlify.app/docs/getting-started'
@@ -32,14 +32,14 @@ function EditorLayout(props) {
 						rel={'noreferrer'}
 						className={'link1'}
 					>
-						tutorial
+						教程
 					</a>
-					)
+					）
 					<Icon iconName={'arrow_drop_down'} />
 				</div>
 				<div className={'songEditor-previewHeader'}>
 					<Icon iconName={'arrow_drop_down'} />
-					Result preview
+					结果预览
 					<Icon iconName={'arrow_drop_down'} />
 				</div>
 			</div>

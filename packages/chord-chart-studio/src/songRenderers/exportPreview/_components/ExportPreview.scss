@@ -1,28 +1,32 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/mixins/themify";
+@use "../../../../scss/abstract/spacings";
+@use "../../../../scss/abstract/typography";
 
 $themes: (
 	light: (),
 	dark: (
-		song-txt: cv(dark-foreground),
-		song-bg: cv(dark-secondary),
+		song-txt: colorVariations.cv(dark-foreground),
+		song-bg: colorVariations.cv(dark-secondary),
 	),
 );
 
 .exportPreview {
 	box-sizing: border-box;
 	min-height: 100%;
-	padding: $spacer-small;
+	padding: spacings.$spacer-small;
 
-	@include themify($themes) {
-		background-color: themed('song-bg');
-		color: themed('song-txt');
+	@include themify.themify($themes) {
+		background-color: themify.themed('song-bg');
+		color: themify.themed('song-txt');
 	}
 }
 
 .exp-SongRenderer {
-	font-family: $cmFontStack;
-	font-size: $cmFontSize;
-	line-height: $cmLineHeight;
+	font-family: typography.$cmFontStack;
+	font-size: typography.$cmFontSize;
+	line-height: typography.$cmLineHeight;
 
 	padding: 15px;
 	white-space: pre-wrap;
@@ -36,7 +40,7 @@ $themes: (
 		display: block;
 	}
 
-	@include themify($themes) {
-		color: themed('song-txt') !important;
+	@include themify.themify($themes) {
+		color: themify.themed('song-txt') !important;
 	}
 }

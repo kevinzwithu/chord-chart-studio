@@ -1,5 +1,6 @@
-@import '../../../node_modules/normalize.css/normalize.css';
+@use "sass:meta";
+@use 'abstract';
+@use '../../../node_modules/normalize.css/normalize.css';
 
-@import './abstract';
-@import './base';
-@import './chordMark';
+@include meta.load-css('base');
+@include meta.load-css('chordMark');

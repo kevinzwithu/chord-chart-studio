@@ -42,8 +42,8 @@ describe('ModalConfirm', () => {
 				<div>{modalContent}</div>
 			</ModalConfirm>
 		);
-		const okBtn = modal.getByText('OK');
-		const cancelBtn = modal.getByText('CANCEL');
+		const okBtn = modal.getByText('确定');
+		const cancelBtn = modal.getByText('取消');
 
 		expect(okBtn).toBeInTheDocument();
 		expect(cancelBtn).toBeInTheDocument();
@@ -72,7 +72,7 @@ describe('ModalConfirm', () => {
 				<div>{modalContent}</div>
 			</ModalConfirm>
 		);
-		const okBtn = modal.getByText('OK');
+		const okBtn = modal.getByText('确定');
 
 		await userEvent.click(okBtn);
 
@@ -85,7 +85,7 @@ describe('ModalConfirm', () => {
 				<div>{modalContent}</div>
 			</ModalConfirm>
 		);
-		const okBtn = modal.getByText('CANCEL');
+		const okBtn = modal.getByText('取消');
 
 		await userEvent.click(okBtn);
 

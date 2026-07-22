@@ -1,12 +1,15 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/mixins/fontSize";
+@use "../../../../scss/abstract/mixins/themify";
 
 $themes: (
 	light: (),
 	dark: (
-		editorSrc-bg: cv(dark-secondary, dark5),
-		inputHeader-txt: cv(dark-foreground, fade),
-		inputHeader-bg: cv(dark-secondary, light10),
-		inputHeader-gutter: cv(dark-secondary, dark5),
+		editorSrc-bg: colorVariations.cv(dark-secondary, dark5),
+		inputHeader-txt: colorVariations.cv(dark-foreground, fade),
+		inputHeader-bg: colorVariations.cv(dark-secondary, light10),
+		inputHeader-gutter: colorVariations.cv(dark-secondary, dark5),
 	),
 );
 
@@ -20,11 +23,11 @@ $headerHeight: 20px;
 	text-transform: uppercase;
 	padding: $headerVPadding 0;
 	text-align: center;
-	@include font-size(small);
+	@include fontSize.font-size(small);
 
-	@include themify($themes) {
-		background-color: themed('inputHeader-bg');
-		color: themed('inputHeader-txt');
+	@include themify.themify($themes) {
+		background-color: themify.themed('inputHeader-bg');
+		color: themify.themed('inputHeader-txt');
 	}
 }
 
@@ -50,8 +53,8 @@ $headerHeight: 20px;
 	display: flex;
 	overflow-y: scroll;
 
-	@include themify($themes) {
-		background-color: themed('editorSrc-bg');
+	@include themify.themify($themes) {
+		background-color: themify.themed('editorSrc-bg');
 	}
 }
 

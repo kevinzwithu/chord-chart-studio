@@ -40,6 +40,12 @@ export default connect((state) => ({
 		'columnBreakOnSection'
 	),
 	documentMargins: getOptionValue(state, 'songFormatting', 'documentMargins'),
+	printInColor: getOptionValue(state, 'songFormatting', 'printInColor'),
+	highlightColorScheme: getOptionValue(
+		state,
+		'songFormatting',
+		'highlightColorScheme'
+	),
 
 	fontSize: getOptionValue(state, 'songFormatting', 'fontSize'),
 }))(PrintPreview);

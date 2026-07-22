@@ -1,15 +1,14 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use '../../../../scss/abstract/spacings';
 
 .userGuide-isExpanded {
-	margin-left: $spacer-small;
-
 	.rightBar-isCollapsed & {
 		display: none;
 	}
 }
 
 .userGuide-isCollapsed {
-	padding: $spacer-small 0;
+	padding: spacings.$spacer-small 0;
 
 	.rightBar:not(.rightBar-isCollapsed) & {
 		display: none;

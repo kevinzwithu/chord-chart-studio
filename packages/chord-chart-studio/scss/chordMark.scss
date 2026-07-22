@@ -1,2 +1,3 @@
-@import './abstract';
-@import '../../../node_modules/chord-mark-themes/scss/chordMarkThemes';
+@use 'chord-mark-themes/scss/chordMarkThemes';
+
+@use 'abstract';

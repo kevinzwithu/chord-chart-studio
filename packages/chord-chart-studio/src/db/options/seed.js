@@ -40,6 +40,8 @@ export default {
 			columnsCount: 1,
 			columnBreakOnSection: true,
 			documentMargins: 3,
+			printInColor: false,
+			highlightColorScheme: 'palette1',
 		},
 		defaults: {
 			chartType: 'all',
@@ -52,6 +54,8 @@ export default {
 			columnsCount: 1,
 			columnBreakOnSection: true,
 			documentMargins: 3,
+			printInColor: false,
+			highlightColorScheme: 'palette1',
 		},
 		//userDefaults: {},
 	},

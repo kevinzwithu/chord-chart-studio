@@ -15,7 +15,7 @@ export default function SongView({ songId }) {
 	return (
 		<div>
 			<a href="" onClick={handleClick}>
-				Go back to list
+				返回列表
 			</a>
 			<br />
 			<b>{song.title}</b>

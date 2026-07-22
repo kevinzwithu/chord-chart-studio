@@ -10,6 +10,14 @@ import {
 
 export const getNonInteractableWidgets = (state) => {
 	const nonInteractableWidgets = [];
+	const printInColor = getOptionValue(
+		state,
+		'songFormatting',
+		'printInColor'
+	);
+	if (!printInColor) {
+		nonInteractableWidgets.push('highlightColorScheme');
+	}
 
 	const chartType = getOptionValue(state, 'songFormatting', 'chartType');
 	if (chartType === 'lyrics') {

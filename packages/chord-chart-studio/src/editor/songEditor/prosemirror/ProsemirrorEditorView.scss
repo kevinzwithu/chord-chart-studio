@@ -1,9 +1,13 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/mixins/themify";
+@use "../../../../scss/abstract/spacings";
+@use "../../../../scss/abstract/typography";
 
 $themes: (
 	light: (),
 	dark: (
-		editor-txt: cv(dark-foreground, dark10),
+		editor-txt: colorVariations.cv(dark-foreground, dark10),
 	),
 );
 
@@ -16,16 +20,16 @@ $themes: (
 	height: 100%;
 	outline: none;
 
-	font-family: $cmFontStack;
-	font-size: $cmFontSize;
-	line-height: $cmLineHeight;
+	font-family: typography.$cmFontStack;
+	font-size: typography.$cmFontSize;
+	line-height: typography.$cmLineHeight;
 
-	@include themify($themes) {
-		color: themed('editor-txt');
+	@include themify.themify($themes) {
+		color: themify.themed('editor-txt');
 	}
 
 	p {
 		margin: 0;
-		padding: 0 $spacer-small;
+		padding: 0 spacings.$spacer-small;
 	}
 }

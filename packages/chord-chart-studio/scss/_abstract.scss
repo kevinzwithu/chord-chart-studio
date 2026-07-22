@@ -1,9 +1,9 @@
-@import './abstract/colors';
-@import './abstract/spacings';
-@import './abstract/typography';
-@import './abstract/zIndex';
+@use 'abstract/colors';
+@use 'abstract/spacings';
+@use 'abstract/typography';
+@use 'abstract/zIndex';
 
-@import './abstract/mixins/colorVariations';
-@import './abstract/mixins/fontSize';
-@import './abstract/mixins/inputRange';
-@import './abstract/mixins/themify';
+@use 'abstract/mixins/colorVariations';
+@use 'abstract/mixins/fontSize';
+@use 'abstract/mixins/inputRange';
+@use 'abstract/mixins/themify';

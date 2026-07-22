@@ -5,7 +5,7 @@ import React from 'react';
 import Button from '../../_components/Button.jsx';
 import Icon from '../../_components/Icon.jsx';
 
-const userGuideUrl = 'https://chord-chart-studio.netlify.app';
+const userGuideUrl = 'https://chord-chart-studio.netlify.app/docs/overview';
 
 const UserGuide = () => {
 	const openUserGuide = () => {
@@ -24,7 +24,7 @@ const UserGuide = () => {
 					type={'primary'}
 					onClick={openUserGuide}
 				>
-					User Guide
+					用户指南
 				</Button>
 			</div>
 		</div>

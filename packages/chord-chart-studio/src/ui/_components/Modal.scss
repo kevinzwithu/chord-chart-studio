@@ -1,16 +1,19 @@
-@import '../../../scss/abstract';
+@use '../../../scss/abstract';
+@use "../../../scss/abstract/mixins/colorVariations";
+@use "../../../scss/abstract/mixins/themify";
+@use "../../../scss/abstract/zIndex";
 
 $themes: (
 	light: (),
 	dark: (
-		modal-bg: cv(dark-secondary, dark5),
-		modal-border: cv(dark-foreground, dark20),
-		modal-txt: cv(dark-foreground),
+		modal-bg: colorVariations.cv(dark-secondary, dark5),
+		modal-border: colorVariations.cv(dark-foreground, dark20),
+		modal-txt: colorVariations.cv(dark-foreground),
 	),
 );
 
 .mod-ModalContainer {
-	z-index: $zindex-modal;
+	z-index: zIndex.$zindex-modal;
 	height: 100%;
 	width: 100%;
 	position: absolute;
@@ -32,7 +35,7 @@ $themes: (
 }
 
 .mod-ModalConfirmContainer {
-	z-index: $zindex-modal;
+	z-index: zIndex.$zindex-modal;
 
 	position: absolute;
 	top: 50%;
@@ -43,10 +46,10 @@ $themes: (
 
 	padding: 10px 20px;
 
-	@include themify($themes) {
-		background-color: themed('modal-bg');
-		border: 1px solid themed('modal-border');
-		color: themed('modal-txt');
+	@include themify.themify($themes) {
+		background-color: themify.themed('modal-bg');
+		border: 1px solid themify.themed('modal-border');
+		color: themify.themed('modal-txt');
 	}
 }
 

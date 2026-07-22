@@ -19,12 +19,12 @@ function DeleteConfirmModal(props) {
 	return (
 		<ModalConfirm
 			confirmAction={confirmDelete}
-			confirmTitle={'DELETE'}
+			confirmTitle={'删除'}
 			cancelAction={cancelDelete}
 		>
-			Are you sure you want to delete this file?
+			确定要删除这个文件吗？
 			<br />
-			This action cannot be undone.
+			此操作无法撤销。
 		</ModalConfirm>
 	);
 }

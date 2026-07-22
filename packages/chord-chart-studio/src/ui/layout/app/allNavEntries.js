@@ -1,25 +1,25 @@
 export default [
 	{
 		id: 'edit',
-		label: 'Edit',
+		label: '编辑',
 		icon: 'create',
 		editorMode: 'edit',
 	},
 	{
 		id: 'play',
-		label: 'Screen view',
+		label: '屏幕视图',
 		icon: 'music_note',
 		editorMode: 'play',
 	},
 	{
 		id: 'print',
-		label: 'Print/PDF Preview',
+		label: '打印/PDF 预览',
 		icon: 'print',
 		editorMode: 'print',
 	},
 	{
 		id: 'export',
-		label: 'Export Preview',
+		label: '导出预览',
 		icon: 'save_alt',
 		editorMode: 'export',
 	},

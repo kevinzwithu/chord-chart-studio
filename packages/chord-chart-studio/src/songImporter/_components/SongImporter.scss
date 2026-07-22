@@ -1,5 +1,8 @@
-@import '../../../scss/abstract';
-@import '../themes';
+@use '../../../scss/abstract';
+@use '../themes';
+@use "../../../scss/abstract/mixins/fontSize";
+@use "../../../scss/abstract/mixins/themify";
+@use "../../../scss/abstract/typography";
 
 .sim-SongImporterModal_Container {
 	position: absolute;
@@ -15,10 +18,10 @@
 	align-content: stretch;
 	flex-wrap: nowrap;
 
-	@include themify($themes) {
-		background-color: themed('modal-bg');
-		border: 1px solid themed('modal-border');
-		color: themed('modal-txt');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('modal-bg');
+		border: 1px solid themify.themed('modal-border');
+		color: themify.themed('modal-txt');
 	}
 }
 
@@ -26,17 +29,17 @@
 	flex: 0 0 auto;
 	display: flex;
 
-	@include themify($themes) {
-		background-color: themed('header-bg');
-		border-bottom: 1px solid themed('header-border');
-		color: themed('header-txt');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('header-bg');
+		border-bottom: 1px solid themify.themed('header-border');
+		color: themify.themed('header-txt');
 	}
 }
 
 .sim-Header_Title {
 	flex: 1 1 auto;
 	padding: 20px;
-	@include font-size(base);
+	@include fontSize.font-size(base);
 	font-weight: bolder;
 }
 
@@ -73,11 +76,11 @@
 	text-transform: uppercase;
 	padding: 2px;
 	text-align: center;
-	@include font-size(small);
+	@include fontSize.font-size(small);
 
-	@include themify($themes) {
-		background-color: themed('inputHeader-bg');
-		color: themed('inputHeader-txt');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('inputHeader-bg');
+		color: themify.themed('inputHeader-txt');
 	}
 }
 
@@ -94,13 +97,13 @@
 	border: 0;
 	outline: none;
 
-	font-family: $font-family-monospace;
-	@include font-size(small);
+	font-family: typography.$font-family-monospace;
+	@include fontSize.font-size(small);
 	line-height: 1.5rem;
 
-	@include themify($themes) {
-		background-color: themed('input-bg');
-		color: themed('input-txt');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('input-bg');
+		color: themify.themed('input-txt');
 	}
 }
 
@@ -111,24 +114,24 @@
 .sim-Preview_Container {
 	box-sizing: border-box;
 
-	font-family: $font-family-monospace;
-	@include font-size(small);
+	font-family: typography.$font-family-monospace;
+	@include fontSize.font-size(small);
 	white-space: pre-wrap;
 	height: calc(100% - 24px - 10px);
 	max-height: calc(100% - 24px - 10px);
 	overflow-y: scroll;
 	padding: 10px;
 
-	@include themify($themes) {
-		background-color: themed('preview-bg');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('preview-bg');
 	}
 }
 
 .sim-Preview_Error {
 	padding: 10px;
-	@include themify($themes) {
-		color: themed('previewError-txt');
-		background-color: themed('previewError-bg');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('previewError-txt');
+		background-color: themify.themed('previewError-bg');
 	}
 }
 

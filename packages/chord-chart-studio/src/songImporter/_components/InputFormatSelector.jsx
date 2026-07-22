@@ -6,15 +6,15 @@ import InputFormatEntry from './InputFormatEntry';
 const allEntries = [
 	{
 		id: 'auto',
-		label: 'Detect',
+		label: '自动检测',
 	},
 	{
 		id: 'chordPro',
-		label: 'Bracketed chords (ChordPro)',
+		label: '括号和弦（ChordPro）',
 	},
 	{
 		id: 'chordsOverLyrics',
-		label: 'Chords over lyrics (Ultimate Guitar...)',
+		label: '歌词上方和弦（Ultimate Guitar…）',
 	},
 ];
 
@@ -34,7 +34,7 @@ function InputFormatSelector(props) {
 
 	return (
 		<div className={'sim-InputFormat'}>
-			Input format:
+			输入格式：
 			{rendered}
 		</div>
 	);

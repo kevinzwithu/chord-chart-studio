@@ -1,8 +1,12 @@
-@import '../../../../../scss/abstract';
-@import '../_themes.scss';
+@use '../../../../../scss/abstract';
+@use '../_themes.scss';
+@use "../../../../../scss/abstract/mixins/fontSize";
+@use "../../../../../scss/abstract/mixins/themify";
+@use "../../../../../scss/abstract/spacings";
+@use "../../../../../scss/abstract/typography";
 
 .sb-optionsGroup {
-	padding-top: $spacer-medium;
+	padding-top: spacings.$spacer-medium;
 
 	&:first-of-type {
 		padding-top: 0;
@@ -12,18 +16,18 @@
 .sb-optionsGroup-title {
 	user-select: none;
 
-	padding: $spacer-tiny $spacer-small $spacer-tiny $spacer-tiny;
+	padding: spacings.$spacer-tiny spacings.$spacer-small spacings.$spacer-tiny spacings.$spacer-tiny;
 
-	@include font-size(normal);
-	font-weight: $weight-bold;
+	@include fontSize.font-size(normal);
+	font-weight: typography.$weight-bold;
 
-	@include themify($themes) {
-		border-bottom: 2px solid themed('optionsGroup-border');
+	@include themify.themify(themes.$themes) {
+		border-bottom: 2px solid themify.themed('optionsGroup-border');
 	}
 
 	.sb-optionsGroup-isNotInteractable & {
-		@include themify($themes) {
-			color: themed('option-isDisabled');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('option-isDisabled');
 		}
 	}
 }
@@ -33,12 +37,12 @@
 
 .sb-optionsGroup-iconTitle {
 	.icon {
-		@include font-size(base);
+		@include fontSize.font-size(base);
 	}
 }
 
 .sb-optionsGroup-iconToggle {
 	.icon {
-		@include font-size(big);
+		@include fontSize.font-size(big);
 	}
 }

@@ -7,9 +7,9 @@ import Modal from './Modal';
 function ModalConfirm(props) {
 	const {
 		confirmAction,
-		confirmTitle = 'OK',
+		confirmTitle = '确定',
 		cancelAction,
-		cancelTitle = 'CANCEL',
+		cancelTitle = '取消',
 		children,
 	} = props;
 

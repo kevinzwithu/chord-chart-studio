@@ -1,0 +1,95 @@
+@use '../../../../scss/abstract';
+@use '../../../../scss/abstract/mixins/colorVariations';
+@use '../../../../scss/abstract/mixins/themify';
+@use '../../../../scss/abstract/spacings';
+@use '../../../../scss/abstract/zIndex';
+
+$themes: (
+	light: (),
+	dark: (
+		dialog-bg: colorVariations.cv(dark-secondary, dark5),
+		dialog-border: colorVariations.cv(dark-foreground, dark20),
+		dialog-txt: colorVariations.cv(dark-foreground),
+		dialog-muted: colorVariations.cv(dark-foreground, dark10),
+		dialog-link: colorVariations.cv(dark-accent),
+	),
+);
+
+.rightBar-helpActions .Button {
+	margin: 0;
+	padding-right: 12px;
+	padding-left: 12px;
+}
+
+.versionInfo-dialog {
+	z-index: zIndex.$zindex-modal;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	box-sizing: border-box;
+	width: min(680px, calc(100% - 32px));
+	max-height: calc(100% - 32px);
+	overflow-y: auto;
+	padding: spacings.$spacer-medium;
+	line-height: 1.65;
+
+	@include themify.themify($themes) {
+		color: themify.themed('dialog-txt');
+		background: themify.themed('dialog-bg');
+		border: 1px solid themify.themed('dialog-border');
+	}
+
+	h1,
+	h2 {
+		margin-top: 0;
+	}
+
+	h1 {
+		font-size: 1.5rem;
+	}
+
+	h2 {
+		margin-bottom: spacings.$spacer-tiny;
+		font-size: 1rem;
+	}
+
+	p,
+	ul {
+		margin-top: 0;
+		margin-bottom: spacings.$spacer-small;
+	}
+
+	a {
+		@include themify.themify($themes) {
+			color: themify.themed('dialog-link');
+		}
+	}
+}
+
+.versionInfo-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: spacings.$spacer-medium;
+}
+
+.versionInfo-close {
+	padding: 0 4px;
+	font: inherit;
+	font-size: 1.75rem;
+	line-height: 1;
+	cursor: pointer;
+
+	@include themify.themify($themes) {
+		color: themify.themed('dialog-muted');
+	}
+}
+
+.versionInfo-footer {
+	text-align: right;
+
+	.Button {
+		margin-bottom: 0;
+	}
+}

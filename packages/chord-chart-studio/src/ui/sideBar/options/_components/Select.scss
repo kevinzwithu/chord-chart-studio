@@ -1,26 +1,30 @@
-@import '../../../../../scss/abstract';
-@import '../_themes.scss';
+@use '../../../../../scss/abstract';
+@use '../_themes.scss';
+@use "../../../../../scss/abstract/mixins/fontSize";
+@use "../../../../../scss/abstract/mixins/themify";
+@use "../../../../../scss/abstract/spacings";
+@use "../../../../../scss/abstract/typography";
 
 .sb-optionSelect {
-	@include font-size(small);
+	@include fontSize.font-size(small);
 
-	padding: $spacer-tiny $spacer-small-plus $spacer-tiny $spacer-small;
+	padding: spacings.$spacer-tiny spacings.$spacer-small-plus spacings.$spacer-tiny spacings.$spacer-small;
 
-	@include themify($themes) {
-		border-bottom: 1px dotted themed('option-border');
+	@include themify.themify(themes.$themes) {
+		border-bottom: 1px dotted themify.themed('option-border');
 	}
 
 	.sb-optionsGroup & {
-		@include themify($themes) {
-			background-color: themed('optionsGroup-option-bg');
+		@include themify.themify(themes.$themes) {
+			background-color: themify.themed('optionsGroup-option-bg');
 		}
 	}
 
 	&.sb-optionSelect-isNotInteractable {
 		user-select: none;
 
-		@include themify($themes) {
-			color: themed('option-isDisabled');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('option-isDisabled');
 		}
 	}
 
@@ -30,8 +34,8 @@
 
 	&:hover:not(.sb-optionSelect-isNotInteractable) {
 		cursor: pointer;
-		@include themify($themes) {
-			background-color: themed('option-bgHover');
+		@include themify.themify(themes.$themes) {
+			background-color: themify.themed('option-bgHover');
 		}
 	}
 }
@@ -50,7 +54,7 @@
 
 .sb-optionSelect-icon {
 	.icon {
-		@include font-size(big);
+		@include fontSize.font-size(big);
 	}
 }
 
@@ -59,7 +63,7 @@
 }
 
 .sb-optionSelectChoice {
-	padding-top: $spacer-tiny;
+	padding-top: spacings.$spacer-tiny;
 	display: flex;
 
 	&:hover:not(.sb-optionSelectChoice-isNotInteractable) {
@@ -69,7 +73,7 @@
 }
 
 .sb-optionSelectChoice-isSelected {
-	font-weight: $weight-bold;
+	font-weight: typography.$weight-bold;
 }
 
 .sb-optionSelectChoice-check {
@@ -78,7 +82,7 @@
 
 .sb-optionSelectChoice-checkIcon {
 	.icon {
-		@include font-size(small);
+		@include fontSize.font-size(small);
 	}
 }
 

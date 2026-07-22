@@ -1,26 +1,28 @@
-@import '../../../scss/abstract';
+@use '../../../scss/abstract';
+@use "../../../scss/abstract/mixins/colorVariations";
+@use "../../../scss/abstract/mixins/themify";
 
 $themes: (
 	light: (),
 	dark: (
 		// primary
-		button-primary-txt: cv(dark-primary, dark10),
-		button-primary-txtHover: cv(dark-secondary, dark20),
-		button-primary-txtActive: cv(dark-primary),
-		button-primary-txtDisabled: cv(dark-secondary, light10),
-		button-primary-bg: cv(dark-accent),
-		button-primary-bgHover: cv(dark-accent, light20),
-		button-primary-bgActive: cv(dark-accent, light30),
-		button-primary-bgDisabled: cv(dark-secondary, light20),
+		button-primary-txt: colorVariations.cv(dark-primary, dark10),
+		button-primary-txtHover: colorVariations.cv(dark-secondary, dark20),
+		button-primary-txtActive: colorVariations.cv(dark-primary),
+		button-primary-txtDisabled: colorVariations.cv(dark-secondary, light10),
+		button-primary-bg: colorVariations.cv(dark-accent),
+		button-primary-bgHover: colorVariations.cv(dark-accent, light20),
+		button-primary-bgActive: colorVariations.cv(dark-accent, light30),
+		button-primary-bgDisabled: colorVariations.cv(dark-secondary, light20),
 		// primary
-		button-secondary-txt: cv(dark-secondary, dark10),
-		button-secondary-txtHover: cv(dark-secondary, dark20),
-		button-secondary-txtActive: cv(dark-primary),
-		button-secondary-txtDisabled: cv(dark-secondary, light10),
-		button-secondary-bg: cv(dark-foreground, dark30),
-		button-secondary-bgHover: cv(dark-foreground, dark20),
-		button-secondary-bgActive: cv(dark-foreground, dark10),
-		button-secondary-bgDisabled: cv(dark-secondary, light20),
+		button-secondary-txt: colorVariations.cv(dark-secondary, dark10),
+		button-secondary-txtHover: colorVariations.cv(dark-secondary, dark20),
+		button-secondary-txtActive: colorVariations.cv(dark-primary),
+		button-secondary-txtDisabled: colorVariations.cv(dark-secondary, light10),
+		button-secondary-bg: colorVariations.cv(dark-foreground, dark30),
+		button-secondary-bgHover: colorVariations.cv(dark-foreground, dark20),
+		button-secondary-bgActive: colorVariations.cv(dark-foreground, dark10),
+		button-secondary-bgDisabled: colorVariations.cv(dark-secondary, light20),
 	),
 );
 
@@ -47,59 +49,59 @@ button {
 }
 
 .Button-primary:not(.Button-isDisabled) {
-	@include themify($themes) {
-		background-color: themed('button-primary-bg');
-		color: themed('button-primary-txt');
+	@include themify.themify($themes) {
+		background-color: themify.themed('button-primary-bg');
+		color: themify.themed('button-primary-txt');
 	}
 
 	&:hover {
-		@include themify($themes) {
-			color: themed('button-primary-txtHover');
-			background-color: themed('button-primary-bgHover');
+		@include themify.themify($themes) {
+			color: themify.themed('button-primary-txtHover');
+			background-color: themify.themed('button-primary-bgHover');
 		}
 	}
 
 	&:active {
-		@include themify($themes) {
-			color: themed('button-primary-txtActive');
-			background-color: themed('button-primary-bgActive');
+		@include themify.themify($themes) {
+			color: themify.themed('button-primary-txtActive');
+			background-color: themify.themed('button-primary-bgActive');
 		}
 	}
 }
 
 .Button-primary.Button-isDisabled {
 	cursor: not-allowed;
-	@include themify($themes) {
-		background-color: themed('button-primary-bgDisabled');
-		color: themed('button-primary-txtDisabled');
+	@include themify.themify($themes) {
+		background-color: themify.themed('button-primary-bgDisabled');
+		color: themify.themed('button-primary-txtDisabled');
 	}
 }
 
 .Button-secondary:not(.Button-isDisabled) {
-	@include themify($themes) {
-		background-color: themed('button-secondary-bg');
-		color: themed('button-secondary-txt');
+	@include themify.themify($themes) {
+		background-color: themify.themed('button-secondary-bg');
+		color: themify.themed('button-secondary-txt');
 	}
 
 	&:hover {
-		@include themify($themes) {
-			color: themed('button-secondary-txtHover');
-			background-color: themed('button-secondary-bgHover');
+		@include themify.themify($themes) {
+			color: themify.themed('button-secondary-txtHover');
+			background-color: themify.themed('button-secondary-bgHover');
 		}
 	}
 
 	&:active {
-		@include themify($themes) {
-			color: themed('button-secondary-txtActive');
-			background-color: themed('button-secondary-bgActive');
+		@include themify.themify($themes) {
+			color: themify.themed('button-secondary-txtActive');
+			background-color: themify.themed('button-secondary-bgActive');
 		}
 	}
 }
 
 .Button-secondary.Button-isDisabled {
 	cursor: not-allowed;
-	@include themify($themes) {
-		background-color: themed('button-secondary-bgDisabled');
-		color: themed('button-secondary-txtDisabled');
+	@include themify.themify($themes) {
+		background-color: themify.themed('button-secondary-bgDisabled');
+		color: themify.themed('button-secondary-txtDisabled');
 	}
 }

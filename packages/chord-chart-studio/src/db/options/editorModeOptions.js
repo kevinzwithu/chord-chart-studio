@@ -31,6 +31,8 @@ const editorModeOptions = {
 		'columnsCount',
 		'columnBreakOnSection',
 		'documentMargins',
+		'printInColor',
+		'highlightColorScheme',
 
 		'fontSize',
 	],

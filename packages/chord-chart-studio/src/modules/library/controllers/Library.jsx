@@ -14,9 +14,9 @@ export default function Library() {
 
 	return (
 		<div>
-			Full Library
+			完整曲库
 			<ul>{allrenderedTitles}</ul>
-			<Button>My Nice Button</Button>
+			<Button>按钮</Button>
 		</div>
 	);
 }

@@ -87,22 +87,32 @@ describe('"Rendering" option panel', () => {
 				allWidgets.allWidgets.layout.allGroupWidgets
 					.columnBreakOnSection.label
 			);
+			const printInColor = queryByText(
+				allWidgets.allWidgets.layout.allGroupWidgets.printInColor.label
+			);
 
 			expect(columnBreakOnSection).toBeNull();
+			expect(printInColor).toBeNull();
 		});
 
 		test('Print mode', () => {
 			dispatch(fmActions.selectFile('myId'));
 			dispatch(appActions.setEditorMode('print'));
 
-			const { queryByText } = render(withStore(<Rendering />));
+			const { getByText, queryByText } = render(withStore(<Rendering />));
 
 			const theme = queryByText(
 				allWidgets.allWidgets.editorPreferences.allGroupWidgets.theme
 					.label + ':'
 			);
+			const printInColor = getByText(
+				allWidgets.allWidgets.layout.allGroupWidgets.printInColor.label
+			);
 
 			expect(theme).toBeNull();
+			expect(printInColor.parentElement).toHaveClass(
+				'sb-optionToggle-isOff'
+			);
 		});
 
 		test('Export mode', () => {
@@ -125,6 +135,36 @@ describe('"Rendering" option panel', () => {
 	});
 
 	describe('options widgets should be connected to store', () => {
+		test('printInColor', () => {
+			dispatch(fmActions.selectFile('myId'));
+			dispatch(appActions.setEditorMode('print'));
+
+			const { getByText } = render(withStore(<Rendering />));
+			const printInColor = getByText(
+				allWidgets.allWidgets.layout.allGroupWidgets.printInColor.label
+			);
+
+			expect(
+				optionsSelectors.getOptionValue(
+					getState(),
+					'songFormatting',
+					'printInColor'
+				)
+			).toBe(false);
+
+			act(() => {
+				fireEvent.click(printInColor.parentElement);
+			});
+
+			expect(
+				optionsSelectors.getOptionValue(
+					getState(),
+					'songFormatting',
+					'printInColor'
+				)
+			).toBe(true);
+		});
+
 		test('chartFormat', async () => {
 			dispatch(fmActions.selectFile('myId'));
 			dispatch(appActions.setEditorMode('export'));
@@ -201,8 +241,8 @@ describe('"Rendering" option panel', () => {
 				fireEvent.click(chartType);
 			});
 
-			const lyricsOnly = getByText('Lyrics only');
-			const chordsOnly = getByText('Chords only');
+			const lyricsOnly = getByText('仅歌词');
+			const chordsOnly = getByText('仅和弦');
 
 			const alignChordsWithLyrics = getByText(
 				preferencesWidgets.alignChordsWithLyrics.label
@@ -258,7 +298,7 @@ describe('"Rendering" option panel', () => {
 				fireEvent.click(chartFormat);
 			});
 
-			const chordmarkSrc = getByText('ChordMark (Source)');
+			const chordmarkSrc = getByText('ChordMark（源文件）');
 
 			const chartType = getByText(
 				preferencesWidgets.chartType.label + ':'

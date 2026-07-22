@@ -3,30 +3,30 @@ export default {
 
 	allWidgets: {
 		editorPreferences: {
-			label: 'Editor preferences',
+			label: '编辑器设置',
 			type: 'optionsGroup',
 			icon: 'tune',
 
 			groupWidgetsOrder: ['theme', 'chartFormat'],
 			allGroupWidgets: {
 				theme: {
-					label: 'Theme',
+					label: '主题',
 					type: 'select',
 					typeOptions: {
 						allChoices: [
 							{
 								id: 'themeDark1',
-								label: 'Dark 1 (default)',
+								label: '深色 1（默认）',
 								value: 'dark1',
 							},
 							{
 								id: 'themeDark2',
-								label: 'Dark 2',
+								label: '深色 2',
 								value: 'dark2',
 							},
 							{
 								id: 'themeDark3',
-								label: 'Dark 3',
+								label: '深色 3',
 								value: 'dark3',
 							},
 						],
@@ -37,7 +37,7 @@ export default {
 					},
 				},
 				chartFormat: {
-					label: 'Export format',
+					label: '导出格式',
 					type: 'select',
 					typeOptions: {
 						allChoices: [
@@ -48,7 +48,7 @@ export default {
 							},
 							{
 								id: 'formatChordMarkSrc',
-								label: 'ChordMark (Source)',
+								label: 'ChordMark（源文件）',
 								value: 'chordmarkSrc',
 							},
 							{
@@ -72,7 +72,7 @@ export default {
 		},
 
 		key: {
-			label: 'Key',
+			label: '调性',
 			type: 'optionsGroup',
 			icon: 'music_note',
 
@@ -83,7 +83,7 @@ export default {
 			],
 			allGroupWidgets: {
 				transposeValue: {
-					label: 'Transpose',
+					label: '移调',
 					type: 'slider',
 					typeOptions: {
 						min: -11,
@@ -97,13 +97,13 @@ export default {
 				},
 
 				preferredAccidentals: {
-					label: 'Preferred accidentals',
+					label: '首选升降号',
 					type: 'select',
 					typeOptions: {
 						allChoices: [
 							{
 								id: 'preferredAccidentalsAuto',
-								label: 'Auto',
+								label: '自动',
 								value: 'auto',
 							},
 							{
@@ -125,18 +125,18 @@ export default {
 				},
 
 				symbolType: {
-					label: 'Symbols type',
+					label: '和弦表示方式',
 					type: 'select',
 					typeOptions: {
 						allChoices: [
 							{
 								id: 'symbolTypeChord',
-								label: 'Chord symbols',
+								label: '和弦符号',
 								value: 'chord',
 							},
 							{
 								id: 'symbolTypeRoman',
-								label: 'Roman numerals',
+								label: '罗马数字',
 								value: 'roman',
 							},
 						],
@@ -150,7 +150,7 @@ export default {
 		},
 
 		preferences: {
-			label: 'Chart settings',
+			label: '和弦谱设置',
 			type: 'optionsGroup',
 			icon: 'tune',
 
@@ -163,28 +163,28 @@ export default {
 			],
 			allGroupWidgets: {
 				chartType: {
-					label: 'Type',
+					label: '显示内容',
 					type: 'select',
 					typeOptions: {
 						allChoices: [
 							{
 								id: 'typedisplayAll',
-								label: 'Show everything',
+								label: '显示全部',
 								value: 'all',
 							},
 							{
 								id: 'typedisplayLyrics',
-								label: 'Lyrics only',
+								label: '仅歌词',
 								value: 'lyrics',
 							},
 							{
 								id: 'typedisplayChords',
-								label: 'Chords only',
+								label: '仅和弦',
 								value: 'chords',
 							},
 							{
 								id: 'typedisplayChordsFirstLyricLine',
-								label: 'Chords + First lyric line',
+								label: '和弦＋首行歌词',
 								value: 'chordsFirstLyricLine',
 							},
 						],
@@ -195,7 +195,7 @@ export default {
 					},
 				},
 				alignChordsWithLyrics: {
-					label: 'Align chords with lyrics',
+					label: '和弦与歌词对齐',
 					type: 'toggle',
 					option: {
 						context: 'songFormatting',
@@ -203,7 +203,7 @@ export default {
 					},
 				},
 				alignBars: {
-					label: 'Align bars',
+					label: '对齐小节线',
 					type: 'toggle',
 					option: {
 						context: 'songFormatting',
@@ -211,7 +211,7 @@ export default {
 					},
 				},
 				autoRepeatChords: {
-					label: 'Auto repeat chords',
+					label: '自动重复和弦',
 					type: 'toggle',
 					option: {
 						context: 'songFormatting',
@@ -219,7 +219,7 @@ export default {
 					},
 				},
 				expandSectionCopy: {
-					label: 'Expand copied sections',
+					label: '展开复制的段落',
 					type: 'toggle',
 					option: {
 						context: 'songFormatting',
@@ -231,7 +231,7 @@ export default {
 
 		layout: {
 			type: 'optionsGroup',
-			label: 'Layout',
+			label: '版式',
 			icon: 'view_compact',
 
 			groupWidgetsOrder: [
@@ -239,11 +239,13 @@ export default {
 				'columnsCount',
 				'columnBreakOnSection',
 				'documentMargins',
+				'printInColor',
+				'highlightColorScheme',
 			],
 
 			allGroupWidgets: {
 				fontSize: {
-					label: 'Font size',
+					label: '字号',
 					type: 'slider',
 					typeOptions: {
 						min: -5,
@@ -257,7 +259,7 @@ export default {
 				},
 
 				columnsCount: {
-					label: 'Columns',
+					label: '分栏数',
 					type: 'slider',
 					typeOptions: {
 						min: 1,
@@ -270,7 +272,7 @@ export default {
 				},
 
 				columnBreakOnSection: {
-					label: 'Column Break on section',
+					label: '按段落换栏',
 					type: 'toggle',
 					option: {
 						context: 'songFormatting',
@@ -279,7 +281,7 @@ export default {
 				},
 
 				documentMargins: {
-					label: 'Margins',
+					label: '页边距',
 					type: 'slider',
 					typeOptions: {
 						min: 1,
@@ -288,6 +290,58 @@ export default {
 					option: {
 						context: 'songFormatting',
 						key: 'documentMargins',
+					},
+				},
+
+				printInColor: {
+					label: '彩色打印',
+					type: 'toggle',
+					option: {
+						context: 'songFormatting',
+						key: 'printInColor',
+					},
+				},
+
+				highlightColorScheme: {
+					label: '高亮配色',
+					type: 'select',
+					typeOptions: {
+						allChoices: [
+							{
+								id: 'palette1',
+								label: '方案 1（默认）',
+								value: 'palette1',
+							},
+							{
+								id: 'palette2',
+								label: '方案 2',
+								value: 'palette2',
+							},
+							{
+								id: 'palette3',
+								label: '方案 3',
+								value: 'palette3',
+							},
+							{
+								id: 'palette4',
+								label: '方案 4',
+								value: 'palette4',
+							},
+							{
+								id: 'palette5',
+								label: '方案 5',
+								value: 'palette5',
+							},
+							{
+								id: 'palette6',
+								label: '方案 6',
+								value: 'palette6',
+							},
+						],
+					},
+					option: {
+						context: 'songFormatting',
+						key: 'highlightColorScheme',
 					},
 				},
 			},

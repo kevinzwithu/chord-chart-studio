@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 import Logo from '../../../sideBar/_components/Logo';
 import Nav from './Nav';
 import UserGuide from '../../../sideBar/_components/UserGuide';
+import VersionInfo from '../../../sideBar/_components/VersionInfo';
 import Versions from '../../../sideBar/_components/Versions';
 import Icon from '../../../_components/Icon';
 import SongImporter from '../../../../songImporter/_containers/SongImporter';
@@ -84,7 +85,10 @@ function App(props) {
 					className={'rightBar-content'}
 					onClick={isRightBarCollapsed ? toggleRightBar : null}
 				>
-					<UserGuide />
+					<div className={'rightBar-helpActions'}>
+						<UserGuide />
+						<VersionInfo />
+					</div>
 					{rightBar}
 					<Versions />
 				</div>

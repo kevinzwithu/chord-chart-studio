@@ -1,11 +1,13 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/fontSize";
+@use "../../../../scss/abstract/spacings";
 
 .versions-isExpanded {
-	margin: $spacer-large 0;
-	padding: 0 $spacer-small;
+	margin: spacings.$spacer-large 0;
+	padding: 0 spacings.$spacer-small;
 	opacity: 0.5;
 
-	@include font-size(tiny);
+	@include fontSize.font-size(tiny);
 
 	.rightBar-isCollapsed & {
 		display: none;

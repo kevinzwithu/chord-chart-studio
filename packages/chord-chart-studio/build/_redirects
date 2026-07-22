@@ -1,0 +1,4 @@
+/app / 301
+/app/* /:splat 301
+/library /index.html 200
+/songView/* /index.html 200

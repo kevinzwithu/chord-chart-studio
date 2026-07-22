@@ -1,5 +1,9 @@
-@import '../../../../../scss/abstract';
-@import '../themes';
+@use '../../../../../scss/abstract';
+@use '../themes';
+@use "../../../../../scss/abstract/mixins/fontSize";
+@use "../../../../../scss/abstract/mixins/themify";
+@use "../../../../../scss/abstract/spacings";
+@use "../../../../../scss/abstract/typography";
 
 .mainNav-entries {
 	margin: 0;
@@ -8,15 +12,15 @@
 	justify-content: center;
 
 	list-style-type: none;
-	@include font-size(base);
-	font-family: $font-family-headings;
+	@include fontSize.font-size(base);
+	font-family: typography.$font-family-headings;
 	font-weight: 400;
 	vertical-align: middle;
 }
 
 .mainNavEntry {
 	display: inline-block;
-	padding: $spacer-small $spacer-medium;
+	padding: spacings.$spacer-small spacings.$spacer-medium;
 	cursor: default;
 	font-weight: bold;
 
@@ -25,24 +29,24 @@
 	}
 
 	&:hover:not(.mainNavEntry-isDisabled):not(.mainNavEntry-isActive) {
-		@include themify($themes) {
-			color: themed('header-txtHover');
-			background-color: themed('header-bgHover');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('header-txtHover');
+			background-color: themify.themed('header-bgHover');
 		}
 	}
 
 	&.mainNavEntry-isActive {
-		@include themify($themes) {
-			color: themed('header-txtActive');
-			background-color: themed('header-bgActive');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('header-txtActive');
+			background-color: themify.themed('header-bgActive');
 		}
 	}
 
 	&.mainNavEntry-isDisabled {
 		user-select: none;
-		@include themify($themes) {
-			color: themed('header-txtDisabled');
-			background-color: themed('header-bgDisabled');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('header-txtDisabled');
+			background-color: themify.themed('header-bgDisabled');
 			cursor: not-allowed;
 		}
 	}
@@ -50,7 +54,7 @@
 
 .mainNavEntry-icon {
 	.icon {
-		margin-right: $spacer-tiny;
-		@include font-size(normal);
+		margin-right: spacings.$spacer-tiny;
+		@include fontSize.font-size(normal);
 	}
 }

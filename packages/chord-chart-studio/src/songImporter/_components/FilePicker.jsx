@@ -21,7 +21,7 @@ const FilePicker = ({ setContent }) => {
 				htmlFor={'importSong-Input'}
 				className={'Button Button-primary'}
 			>
-				Select File
+				选择文件
 			</label>
 			<input
 				id={'importSong-Input'}

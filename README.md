@@ -8,7 +8,7 @@ See it in action here: https://chord-chart-studio.netlify.app
 
 ## Available packages
 
-| Package name                                                                                                 | Desription                                                                        |
+| Package name                                                                                                 | Description                                                                       |
 | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | [chord-chart-studio](https://github.com/no-chris/chord-chart-studio/tree/master/packages/chord-chart-studio) | The main application source code                                                  |
 | [documentation](https://github.com/no-chris/chord-chart-studio/tree/master/packages/documentation)           | The documentation website                                                         |

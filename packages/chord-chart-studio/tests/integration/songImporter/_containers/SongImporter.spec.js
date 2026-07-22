@@ -36,7 +36,7 @@ describe('SongImporter', () => {
 		expect(allFilesTitles.length).toBe(0);
 
 		// check that import is not possible yet
-		const importBtn = getByText('IMPORT');
+		const importBtn = getByText('导入');
 		expect(importBtn).toBeDisabled();
 
 		// type content and import
@@ -68,7 +68,7 @@ describe('SongImporter', () => {
 		expect(allFilesTitles.length).toBe(0);
 
 		// check that import is not possible yet
-		const importBtn = getByText('IMPORT');
+		const importBtn = getByText('导入');
 		expect(importBtn).toBeDisabled();
 
 		// import file and import
@@ -78,7 +78,7 @@ describe('SongImporter', () => {
 		file.text = jest
 			.fn()
 			.mockImplementation(() => Promise.resolve('Content from file'));
-		const fileInput = getByLabelText('Select File');
+		const fileInput = getByLabelText('选择文件');
 
 		await userEvent.upload(fileInput, file);
 
@@ -121,7 +121,7 @@ describe('SongImporter', () => {
 		expect(preview).toHaveTextContent('A D7 _Amazing _grace');
 
 		// do import
-		const importBtn = getByText('IMPORT');
+		const importBtn = getByText('导入');
 		expect(importBtn).toBeEnabled();
 
 		act(() => {

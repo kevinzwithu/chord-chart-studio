@@ -1,5 +1,9 @@
-@import '../../../../../scss/abstract';
-@import '../themes';
+@use '../../../../../scss/abstract';
+@use '../themes';
+@use '../../../../../scss/abstract/mixins/fontSize';
+@use '../../../../../scss/abstract/mixins/themify';
+@use '../../../../../scss/abstract/spacings';
+@use '../../../../../scss/abstract/typography';
 
 html,
 body,
@@ -32,15 +36,15 @@ body,
 		width: 48px;
 	}
 
-	@include themify($themes) {
-		color: themed('leftBar-txt');
-		background-color: themed('leftBar-bg');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('leftBar-txt');
+		background-color: themify.themed('leftBar-bg');
 
 		&.leftBar-isCollapsed {
-			border-right: 1px solid themed('leftBar-border');
+			border-right: 1px solid themify.themed('leftBar-border');
 
 			&:hover {
-				background-color: themed('leftBar-bgHover');
+				background-color: themify.themed('leftBar-bgHover');
 			}
 		}
 	}
@@ -63,15 +67,15 @@ body,
 		width: 48px;
 	}
 
-	@include themify($themes) {
-		color: themed('rightBar-txt');
-		background-color: themed('rightBar-bg');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('rightBar-txt');
+		background-color: themify.themed('rightBar-bg');
 
 		&.rightBar-isCollapsed {
-			border-left: 1px solid themed('rightBar-border');
+			border-left: 1px solid themify.themed('rightBar-border');
 
 			&:hover {
-				background-color: themed('rightBar-bgHover');
+				background-color: themify.themed('rightBar-bgHover');
 			}
 		}
 	}
@@ -86,7 +90,7 @@ body,
 	flex: 1 1 auto;
 
 	.leftBar-isCollapsed & {
-		padding: $spacer-tiny $spacer-small;
+		padding: spacings.$spacer-tiny spacings.$spacer-small;
 		text-align: center;
 		cursor: pointer;
 		overflow: hidden;
@@ -98,10 +102,21 @@ body,
 	flex: 1 1 auto;
 
 	.rightBar-isCollapsed & {
-		padding: $spacer-tiny $spacer-small;
+		padding: spacings.$spacer-tiny spacings.$spacer-small;
 		text-align: center;
 		cursor: pointer;
 		overflow: hidden;
+	}
+}
+
+.rightBar-helpActions {
+	display: flex;
+	align-items: center;
+	gap: spacings.$spacer-small;
+	margin: spacings.$spacer-small;
+
+	.rightBar-isCollapsed & {
+		display: none;
 	}
 }
 
@@ -114,27 +129,27 @@ body,
 		display: none;
 	}
 
-	@include themify($themes) {
-		background-color: themed('leftBar-collapser-bg');
-		border-right: 1px solid themed('leftBar-collapser-border');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('leftBar-collapser-bg');
+		border-right: 1px solid themify.themed('leftBar-collapser-border');
 
 		&:hover {
-			background-color: themed('leftBar-collapser-bgHover');
+			background-color: themify.themed('leftBar-collapser-bgHover');
 		}
 	}
 
-	@include themify($themes) {
-		color: themed('leftBar-collapser-txt');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('leftBar-collapser-txt');
 	}
 }
 
 .leftBar-collapserIcon {
 	flex: 1 1 auto;
 	align-self: center;
-	font-weight: $weight-bold;
+	font-weight: typography.$weight-bold;
 
 	.icon {
-		@include font-size(small);
+		@include fontSize.font-size(small);
 	}
 }
 
@@ -147,27 +162,27 @@ body,
 		display: none;
 	}
 
-	@include themify($themes) {
-		background-color: themed('rightBar-collapser-bg');
-		border-left: 1px solid themed('rightBar-collapser-border');
+	@include themify.themify(themes.$themes) {
+		background-color: themify.themed('rightBar-collapser-bg');
+		border-left: 1px solid themify.themed('rightBar-collapser-border');
 
 		&:hover {
-			background-color: themed('rightBar-collapser-bgHover');
+			background-color: themify.themed('rightBar-collapser-bgHover');
 		}
 	}
 
-	@include themify($themes) {
-		color: themed('rightBar-collapser-txt');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('rightBar-collapser-txt');
 	}
 }
 
 .rightBar-collapserIcon {
 	flex: 1 1 auto;
 	align-self: center;
-	font-weight: $weight-bold;
+	font-weight: typography.$weight-bold;
 
 	.icon {
-		@include font-size(small);
+		@include fontSize.font-size(small);
 	}
 }
 
@@ -184,10 +199,10 @@ body,
 .appLayout-header {
 	flex-shrink: 0;
 
-	@include themify($themes) {
-		color: themed('header-txt');
-		background-color: themed('header-bg');
-		border-bottom: 3px solid themed('header-border');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('header-txt');
+		background-color: themify.themed('header-bg');
+		border-bottom: 3px solid themify.themed('header-border');
 	}
 
 	@media print {
@@ -205,8 +220,8 @@ body,
 }
 
 .appLayout-footer {
-	@include themify($themes) {
-		color: themed('footer-txt');
+	@include themify.themify(themes.$themes) {
+		color: themify.themed('footer-txt');
 	}
 
 	@media print {

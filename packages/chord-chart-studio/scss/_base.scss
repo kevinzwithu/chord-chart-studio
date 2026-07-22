@@ -1,16 +1,20 @@
-@import 'abstract';
+@use 'abstract';
+@use "abstract/mixins/colorVariations";
+@use "abstract/mixins/fontSize";
+@use "abstract/mixins/themify";
+@use "abstract/typography";
 
 $themes: (
 	light: (),
 	dark: (
 		// links
-		link1: cv(dark-accent),
-		link1-hover: cv(dark-accent, light10),
-		link1-active: cv(dark-accent, light20),
+		link1: colorVariations.cv(dark-accent),
+		link1-hover: colorVariations.cv(dark-accent, light10),
+		link1-active: colorVariations.cv(dark-accent, light20),
 		// scrollbars
-		scrollbar-bg: cv(dark-secondary),
-		scrollbar-thumb: cv(dark-foreground, dark30),
-		scrollbar-hover: cv(dark-foreground, dark20),
+		scrollbar-bg: colorVariations.cv(dark-secondary),
+		scrollbar-thumb: colorVariations.cv(dark-foreground, dark30),
+		scrollbar-hover: colorVariations.cv(dark-foreground, dark20),
 	),
 );
 
@@ -26,25 +30,25 @@ html {
 }
 
 body {
-	@include font-size(base);
-	font-family: $font-family-base;
-	line-height: $line-height-base;
+	@include fontSize.font-size(base);
+	font-family: typography.$font-family-base;
+	line-height: typography.$line-height-base;
 }
 
 .link1 {
-	@include themify($themes) {
-		color: themed('link1');
+	@include themify.themify($themes) {
+		color: themify.themed('link1');
 	}
 
 	&:hover {
-		@include themify($themes) {
-			color: themed('link1-hover');
+		@include themify.themify($themes) {
+			color: themify.themed('link1-hover');
 		}
 	}
 
 	&:active {
-		@include themify($themes) {
-			color: themed('link1-active');
+		@include themify.themify($themes) {
+			color: themify.themed('link1-active');
 		}
 	}
 }
@@ -53,36 +57,36 @@ body {
 ::-webkit-scrollbar {
 	width: 10px;
 	height: 10px;
-	@include themify($themes) {
+	@include themify.themify($themes) {
 		background-color: red;
 	}
 }
 
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
-	@include themify($themes) {
-		background-color: themed('scrollbar-bg');
+	@include themify.themify($themes) {
+		background-color: themify.themed('scrollbar-bg');
 	}
 }
 
 ::-webkit-scrollbar-thumb {
-	@include themify($themes) {
-		background-color: themed('scrollbar-thumb');
-		border: 3px solid themed('scrollbar-bg');
+	@include themify.themify($themes) {
+		background-color: themify.themed('scrollbar-thumb');
+		border: 3px solid themify.themed('scrollbar-bg');
 	}
 	border-radius: 100vw;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	@include themify($themes) {
-		background-color: themed('scrollbar-hover');
+	@include themify.themify($themes) {
+		background-color: themify.themed('scrollbar-hover');
 	}
 }
 
 @supports (scrollbar-color: white black) {
 	* {
-		@include themify($themes) {
-			scrollbar-color: themed('scrollbar-thumb') themed('scrollbar-bg');
+		@include themify.themify($themes) {
+			scrollbar-color: themify.themed('scrollbar-thumb') themify.themed('scrollbar-bg');
 		}
 		scrollbar-width: thin;
 	}

@@ -78,7 +78,7 @@ function SongImporter(props) {
 					<div className={'sim-Column_Container'}>
 						<div className={'sim-Input_Header'}>
 							<Icon iconName={'arrow_drop_down'} />
-							ChordMark preview
+							ChordMark 预览
 							<Icon iconName={'arrow_drop_down'} />
 						</div>
 						<div

@@ -1,15 +1,17 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use "../../../../scss/abstract/mixins/colorVariations";
+@use "../../../../scss/abstract/spacings";
 
 $themes: (
 	light: (),
 	dark: (
-		logo-txt: cv(dark-foreground),
+		logo-txt: colorVariations.cv(dark-foreground),
 	),
 );
 
 .logo-isExpanded {
 	box-sizing: border-box;
-	padding: $spacer-small-plus 0 $spacer-small;
+	padding: spacings.$spacer-small-plus 0 spacings.$spacer-small;
 	width: 100%;
 
 	.leftBar-isCollapsed & {

@@ -38,7 +38,7 @@
     "url": "https://github.com/no-chris/chord-chart-studio/issues"
   },
   "scripts": {
-    "build": "yarn format && yarn test && lerna run build --stream --concurrency 1 && cp -rf packages/chord-chart-studio/build/* packages/documentation/build/app",
+    "build": "yarn format && yarn test && lerna run build --stream --concurrency 1 && cp -rf packages/chord-chart-studio/build/* packages/documentation/build",
     "format": "prettier --write \"**/*.{js,jsx,json,ts,md,scss,css}\"",
     "test": "jest"
   },

@@ -1,11 +1,50 @@
-@import '../../../../scss/abstract';
+@use '../../../../scss/abstract';
+@use 'sass:map';
+@use '../../../../scss/abstract/mixins/colorVariations';
+@use '../../../../scss/abstract/mixins/fontSize';
+@use '../../../../scss/abstract/mixins/themify';
+@use '../../../../scss/abstract/spacings';
+@use '../../../../scss/abstract/typography';
+
+$highlight-palettes: (
+  palette1: (
+		key: rgb(167, 255, 123),
+		chord: rgb(250, 191, 43),
+		section: rgb(103, 211, 255),
+	),
+	palette2: (
+		key: #ffb900,
+		chord: #d10056,
+		section: #007dcc,
+	),
+	palette3: (
+		key: #a1cb35,
+		chord: #769826,
+		section: #ff9d4d,
+	),
+	palette4: (
+		key: #9bcec1,
+		chord: #67a2c5,
+		section: #ffb6a6,
+	),
+	palette5: (
+		key: #a4ce8b,
+		chord: #86bcbd,
+		section: #ba5a5a,
+	),
+	palette6: (
+		key: #00c68d,
+		chord: #ff0052,
+		section: #ffd400,
+	),
+);
 
 $themes: (
 	light: (),
 	dark: (
-		song-txt: cv(dark-background),
-		song-bg: cv(dark-foreground),
-		desktop-bg: cv(dark-secondary),
+		song-txt: colorVariations.cv(dark-background),
+		song-bg: colorVariations.cv(dark-foreground),
+		desktop-bg: colorVariations.cv(dark-secondary),
 	),
 );
 
@@ -13,8 +52,8 @@ $themes: (
 	overflow: hidden;
 	min-height: 100%;
 
-	@include themify($themes) {
-		background-color: themed('desktop-bg');
+	@include themify.themify($themes) {
+		background-color: themify.themed('desktop-bg');
 	}
 
 	@media print {
@@ -27,7 +66,7 @@ $themes: (
 	// see size and font-size definitions below
 
 	position: relative;
-	margin: $spacer-medium auto;
+	margin: spacings.$spacer-medium auto;
 	background-color: white;
 
 	@media print {
@@ -68,10 +107,10 @@ $themes: (
 		'Apple Color Emoji',
 		'Segoe UI Emoji',
 		'Segoe UI Symbol';
-	@include font-size(big);
-	font-weight: $weight-bold;
+	@include fontSize.font-size(big);
+	font-weight: typography.$weight-bold;
 
-	margin-bottom: $spacer-small;
+	margin-bottom: spacings.$spacer-small;
 }
 
 // flex container for columns
@@ -85,7 +124,7 @@ $themes: (
 
 .printPreview-pageColumn {
 	flex: 1 1 0;
-	margin: 0 $spacer-tiny-plus;
+	margin: 0 spacings.$spacer-tiny-plus;
 
 	&:first-of-type {
 		margin-left: 0;
@@ -127,5 +166,23 @@ $themes: (
 .cmTheme-print {
 	.cmSong {
 		padding: 0 !important;
+	}
+
+	@each $palette-name, $colors in $highlight-palettes {
+		&.cmTheme-print--color.cmTheme-print--#{$palette-name} {
+			.cmKeyDeclaration {
+				color: map.get($colors, key);
+			}
+
+			.cmChordLine,
+			.cmChordLine-romanNumeral,
+			.cmRomanNumeral {
+				color: map.get($colors, chord);
+			}
+
+			.cmSectionLabel {
+				color: map.get($colors, section);
+			}
+		}
 	}
 }

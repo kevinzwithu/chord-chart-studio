@@ -67,9 +67,9 @@ describe('FileManager', () => {
 	describe('Action list', () => {
 		test('should render files titles as value of input fields', () => {
 			const { getByText } = render(<FileManager {...props} />);
-			getByText('New');
-			getByText('Rename');
-			getByText('Delete');
+			getByText('新建');
+			getByText('重命名');
+			getByText('删除');
 		});
 	});
 
@@ -160,7 +160,7 @@ describe('FileManager', () => {
 				<FileManager {...props} selected={props.allTitles[3].id} />
 			);
 
-			const rename = getByText('Rename');
+			const rename = getByText('重命名');
 
 			fireEvent.click(rename);
 
@@ -320,7 +320,7 @@ describe('FileManager', () => {
 	describe('createFile', () => {
 		test('should call createFile() with default title on New Action click', () => {
 			const { getByText } = render(<FileManager {...props} />);
-			const input = getByText('New');
+			const input = getByText('新建');
 
 			fireEvent.click(input);
 
@@ -330,16 +330,16 @@ describe('FileManager', () => {
 
 	describe('deleteFile', () => {
 		test('should ask for confirmation before deleting a file', () => {
-			const { getByText } = render(
+			const { getByRole, getByText } = render(
 				<FileManager {...props} selected={props.allTitles[2].id} />
 			);
-			const input = getByText('Delete');
+			const input = getByText('删除');
 
 			fireEvent.click(input);
 
 			expect(deleteFile).toHaveBeenCalledTimes(0);
 
-			const deleteConfirmBtn = getByText('DELETE');
+			const deleteConfirmBtn = getByRole('button', { name: '删除' });
 
 			fireEvent.click(deleteConfirmBtn);
 
@@ -351,13 +351,13 @@ describe('FileManager', () => {
 			const { getByText } = render(
 				<FileManager {...props} selected={props.allTitles[2].id} />
 			);
-			const input = getByText('Delete');
+			const input = getByText('删除');
 
 			fireEvent.click(input);
 
 			expect(deleteFile).toHaveBeenCalledTimes(0);
 
-			const deleteConfirmBtn = getByText('CANCEL');
+			const deleteConfirmBtn = getByText('取消');
 
 			fireEvent.click(deleteConfirmBtn);
 
@@ -368,7 +368,7 @@ describe('FileManager', () => {
 	describe('import', () => {
 		test('should call startImport() on import action', () => {
 			const { getByText } = render(<FileManager {...props} />);
-			const importButton = getByText('Import');
+			const importButton = getByText('导入');
 
 			fireEvent.click(importButton);
 
@@ -379,7 +379,7 @@ describe('FileManager', () => {
 	describe('export', () => {
 		test('should call setEditorMode() and exportSelectedFileAsText() on export action', async () => {
 			const { getByText } = render(<FileManager {...props} />);
-			const exportButton = getByText('Export');
+			const exportButton = getByText('导出');
 
 			act(() => {
 				fireEvent.click(exportButton);
@@ -396,7 +396,7 @@ describe('FileManager', () => {
 	describe('print', () => {
 		test('should call setEditorMode() and window.print() on print action', async () => {
 			const { getByText } = render(<FileManager {...props} />);
-			const printButton = getByText('Print');
+			const printButton = getByText('打印');
 
 			act(() => {
 				fireEvent.click(printButton);
@@ -413,12 +413,12 @@ describe('FileManager', () => {
 			const { getByText } = render(
 				<FileManager {...props} selected={''} />
 			);
-			const importBtn = getByText('Import');
-			const newBtn = getByText('New');
-			const renameBtn = getByText('Rename');
-			const deleteBtn = getByText('Delete');
-			const exportBtn = getByText('Export');
-			const printBtn = getByText('Print');
+			const importBtn = getByText('导入');
+			const newBtn = getByText('新建');
+			const renameBtn = getByText('重命名');
+			const deleteBtn = getByText('删除');
+			const exportBtn = getByText('导出');
+			const printBtn = getByText('打印');
 
 			act(() => {
 				fireEvent.click(importBtn);

@@ -1,10 +1,11 @@
+@use "sass:color";
 // Adapted from https://github.com/Jimdo/range-slider-sass
 @use 'sass:math';
 
 @mixin shadow($shadow-size, $shadow-blur, $shadow-color) {
 	box-shadow:
 		$shadow-size $shadow-size $shadow-blur $shadow-color,
-		0 0 $shadow-size lighten($shadow-color, 5%);
+		0 0 $shadow-size color.adjust($shadow-color, $lightness: 5%);
 }
 
 @mixin track($track-width, $track-height) {

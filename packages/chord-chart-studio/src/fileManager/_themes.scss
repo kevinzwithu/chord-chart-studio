@@ -1,13 +1,15 @@
+@use "../../scss/abstract/mixins/colorVariations";
+
 $themes: (
 	light: (),
 	dark: (
-		actions-bg: cv(dark-background, light10),
-		action-bgHover: cv(dark-background, light20),
-		fileEntry-txt: cv(dark-foreground),
-		fileEntry-txtActive: cv(dark-background),
-		fileEntry-txtRenamed: cv(dark-background),
-		fileEntry-bgActive: cv(dark-accent),
-		fileEntry-bgHover: cv(dark-background, light20),
-		fileEntry-bgRenamed: cv(dark-foreground),
+		actions-bg: colorVariations.cv(dark-background, light10),
+		action-bgHover: colorVariations.cv(dark-background, light20),
+		fileEntry-txt: colorVariations.cv(dark-foreground),
+		fileEntry-txtActive: colorVariations.cv(dark-background),
+		fileEntry-txtRenamed: colorVariations.cv(dark-background),
+		fileEntry-bgActive: colorVariations.cv(dark-accent),
+		fileEntry-bgHover: colorVariations.cv(dark-background, light20),
+		fileEntry-bgRenamed: colorVariations.cv(dark-foreground),
 	),
 );

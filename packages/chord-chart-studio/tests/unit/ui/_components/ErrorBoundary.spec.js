@@ -23,7 +23,7 @@ describe('ErrorBoundary', () => {
 			</ErrorBoundary>
 		);
 
-		getByText('Something went wrong');
+		getByText('出现错误');
 		getByText(/This is bad/);
 
 		console.error = consoleLogError;
@@ -40,7 +40,7 @@ describe('ErrorBoundary', () => {
 			</ErrorBoundary>
 		);
 
-		expect(queryByText('Something went wrong')).toBeNull();
+		expect(queryByText('出现错误')).toBeNull();
 		getByText('This is good');
 	});
 });

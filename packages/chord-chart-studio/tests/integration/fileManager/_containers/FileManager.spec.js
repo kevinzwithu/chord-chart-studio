@@ -24,7 +24,7 @@ describe('FileManager', () => {
 			expect(allFiles.length).toBe(0);
 
 			// Create new File
-			const newFileBtn = getByText('New');
+			const newFileBtn = getByText('新建');
 			act(() => {
 				fireEvent.click(newFileBtn);
 			});
@@ -45,14 +45,14 @@ describe('FileManager', () => {
 		// });
 
 		test('Should delete a file', () => {
-			const { getByText } = render(withStore(<FileManager />));
+			const { getByRole, getByText } = render(withStore(<FileManager />));
 
 			// Check no file exists
 			let allFiles = fileSelectors.getAllTitles(getState());
 			expect(allFiles.length).toBe(0);
 
 			// Create new File
-			const newFileBtn = getByText('New');
+			const newFileBtn = getByText('新建');
 			act(() => {
 				fireEvent.click(newFileBtn);
 			});
@@ -62,12 +62,12 @@ describe('FileManager', () => {
 			expect(allFiles.length).toBe(1);
 
 			// Delete file
-			const deleteFileBtn = getByText('Delete');
+			const deleteFileBtn = getByText('删除');
 			act(() => {
 				fireEvent.click(deleteFileBtn);
 			});
 
-			const confirmBtn = getByText('DELETE');
+			const confirmBtn = getByRole('button', { name: '删除' });
 
 			act(() => {
 				fireEvent.click(confirmBtn);

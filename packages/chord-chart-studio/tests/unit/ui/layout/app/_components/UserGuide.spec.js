@@ -12,15 +12,20 @@ describe('Footer', () => {
 	test('should open the user guide in a new window', async () => {
 		const { getByText } = render(<UserGuide />);
 		const windowFocus = jest.fn();
+		const windowOpen = jest.fn(() => ({ focus: windowFocus }));
 
 		Object.defineProperty(window, 'open', {
-			value: () => ({ focus: windowFocus }),
+			value: windowOpen,
 		});
 
-		const btn = getByText('User Guide');
+		const btn = getByText('用户指南');
 
 		await userEvent.click(btn);
 
+		expect(windowOpen).toHaveBeenCalledWith(
+			'https://chord-chart-studio.netlify.app/docs/overview',
+			'_blank'
+		);
 		expect(windowFocus).toHaveBeenCalledTimes(1);
 	});
 });

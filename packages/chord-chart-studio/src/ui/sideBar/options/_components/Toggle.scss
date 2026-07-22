@@ -1,28 +1,31 @@
-@import '../../../../../scss/abstract';
-@import '../_themes.scss';
+@use '../../../../../scss/abstract';
+@use '../_themes.scss';
+@use "../../../../../scss/abstract/mixins/fontSize";
+@use "../../../../../scss/abstract/mixins/themify";
+@use "../../../../../scss/abstract/spacings";
 
 .sb-optionToggle {
 	display: flex;
 
-	@include font-size(small);
+	@include fontSize.font-size(small);
 
-	padding: $spacer-tiny $spacer-small-plus $spacer-tiny $spacer-small;
+	padding: spacings.$spacer-tiny spacings.$spacer-small-plus spacings.$spacer-tiny spacings.$spacer-small;
 
-	@include themify($themes) {
-		border-bottom: 1px dotted themed('option-border');
+	@include themify.themify(themes.$themes) {
+		border-bottom: 1px dotted themify.themed('option-border');
 	}
 
 	.sb-optionsGroup & {
-		@include themify($themes) {
-			background-color: themed('optionsGroup-option-bg');
+		@include themify.themify(themes.$themes) {
+			background-color: themify.themed('optionsGroup-option-bg');
 		}
 	}
 
 	&.sb-optionToggle-isNotInteractable {
 		user-select: none;
 
-		@include themify($themes) {
-			color: themed('option-isDisabled');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('option-isDisabled');
 		}
 	}
 
@@ -32,8 +35,8 @@
 
 	&:hover:not(.sb-optionToggle-isNotInteractable) {
 		cursor: pointer;
-		@include themify($themes) {
-			background-color: themed('option-bgHover');
+		@include themify.themify(themes.$themes) {
+			background-color: themify.themed('option-bgHover');
 		}
 	}
 }
@@ -48,21 +51,21 @@
 
 .sb-optionToggle-isOff {
 	.icon {
-		@include themify($themes) {
-			color: themed('toggle-icon-isOff');
+		@include themify.themify(themes.$themes) {
+			color: themify.themed('toggle-icon-isOff');
 		}
 	}
 }
 
 .sb-optionToggle-icon {
 	.icon {
-		@include font-size(big);
+		@include fontSize.font-size(big);
 	}
 
 	.sb-optionToggle-isOff & {
 		.icon {
-			@include themify($themes) {
-				color: themed('toggle-icon-isOff');
+			@include themify.themify(themes.$themes) {
+				color: themify.themed('toggle-icon-isOff');
 			}
 		}
 	}
