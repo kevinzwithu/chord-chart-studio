@@ -7,7 +7,7 @@ export default defineConfig(() => {
 		root: 'src',
 		publicDir: '../public',
 		envDir: '../',
-		base: '/',
+		base: '/chord-chart-studio/',
 		build: {
 			outDir: '../build',
 			emptyOutDir: true,
