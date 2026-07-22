@@ -8,12 +8,25 @@ const config = {
 	url: 'https://chord-chart-studio.netlify.app',
 	baseUrl: '/',
 	onBrokenLinks: 'throw',
-	onBrokenMarkdownLinks: 'warn',
+	markdown: {
+		hooks: {
+			onBrokenMarkdownLinks: 'warn',
+		},
+	},
 	favicon: 'img/favicon.png',
 	organizationName: 'no-chris', // Usually your GitHub org/user name.
 	projectName: 'chord-chart-studio', // Usually your repo name.
 
-	plugins: ['docusaurus-plugin-sass'],
+	plugins: [
+		[
+			'docusaurus-plugin-sass',
+			{
+				sassOptions: {
+					quietDeps: true,
+				},
+			},
+		],
+	],
 
 	presets: [
 		[
@@ -56,7 +69,7 @@ const config = {
 					{
 						position: 'left',
 						label: 'Launch the app',
-						to: 'https://chord-chart-studio.netlify.app/app',
+						to: 'https://chord-chart-studio.netlify.app/',
 					},
 				],
 			},
