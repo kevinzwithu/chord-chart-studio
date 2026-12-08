@@ -1,6 +1,6 @@
 import './ProsemirrorEditorView.scss';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
 import { EditorState } from 'prosemirror-state';
@@ -43,54 +43,33 @@ function createEditorView(editorState, updateFile, fileId) {
 function ProseMirrorEditorView(props) {
 	const { selectedFileId, editorContent, updateFile } = props;
 
-	const editorView = useRef();
 	const editorDom = useRef();
-	const previousFileId = usePrevious(selectedFileId);
+	const editorContentRef = useRef(editorContent);
+	editorContentRef.current = editorContent;
 
-	/**
-	 * Editor is recreated on component mount and on file change.
-	 * The later is needed as we need to to re-bind the change handler with the new file id.
-	 */
-	function shouldCreateEditor() {
-		return (
-			selectedFileId &&
-			(!editorView.current || previousFileId !== selectedFileId)
-		);
-	}
-
-	// Editor has been previously created, but now no file is selected anymore
-	function isEditorOrphan() {
-		return editorExists() && !selectedFileId;
-	}
-
-	function editorExists() {
-		return editorView.current && editorView.current.dom.parentNode;
-	}
-
-	function destroyEditor() {
-		editorView.current.dom.parentNode.removeChild(editorView.current.dom);
-	}
-
-	useEffect(() => {
-		if (shouldCreateEditor()) {
-			if (editorExists()) {
-				destroyEditor();
-			}
-
-			const editorState = createEditorState(editorContent);
-			editorView.current = createEditorView(
-				editorState,
-				updateFile,
-				selectedFileId
-			);
-			editorDom.current.appendChild(editorView.current.dom);
-
-			// expose editor instance as a component property for unit tests
-			ProseMirrorEditorView.editorView = editorView.current;
-		} else if (isEditorOrphan()) {
-			destroyEditor();
+	useLayoutEffect(() => {
+		if (!selectedFileId || !editorDom.current) {
+			return undefined;
 		}
-	});
+
+		const editorState = createEditorState(editorContentRef.current);
+		const editorView = createEditorView(
+			editorState,
+			updateFile,
+			selectedFileId
+		);
+		editorDom.current.appendChild(editorView.dom);
+
+		// expose editor instance as a component property for unit tests
+		ProseMirrorEditorView.editorView = editorView;
+
+		return () => {
+			editorView.destroy();
+			if (ProseMirrorEditorView.editorView === editorView) {
+				ProseMirrorEditorView.editorView = undefined;
+			}
+		};
+	}, [selectedFileId, updateFile]);
 
 	return <div className={'prosemirrorWrapper'} ref={editorDom} />;
 }
@@ -107,12 +86,3 @@ ProseMirrorEditorView.propTypes = {
 };
 
 export default ProseMirrorEditorView;
-
-// @see https://reactjs.org/docs/hooks-faq.html#how-to-get-the-previous-props-or-state
-function usePrevious(value) {
-	const ref = useRef();
-	useEffect(() => {
-		ref.current = value;
-	});
-	return ref.current;
-}

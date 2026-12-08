@@ -2,14 +2,14 @@ Source code:
 
 ---------- Result ------------
 
-            Physical :  7594
-              Source :  6353
-             Comment :  175
- Single-line comment :  84
-       Block comment :  91
+            Physical :  7564
+              Source :  6333
+             Comment :  169
+ Single-line comment :  82
+       Block comment :  87
                Mixed :  18
  Empty block comment :  0
-               Empty :  1084
+               Empty :  1080
                To Do :  0
 
 Number of files read :  166
@@ -38,14 +38,14 @@ Total:
 
 ---------- Result ------------
 
-            Physical :  15040
-              Source :  12467
-             Comment :  242
- Single-line comment :  147
-       Block comment :  95
+            Physical :  15010
+              Source :  12447
+             Comment :  236
+ Single-line comment :  145
+       Block comment :  91
                Mixed :  30
  Empty block comment :  0
-               Empty :  2361
+               Empty :  2357
                To Do :  0
 
 Number of files read :  234
