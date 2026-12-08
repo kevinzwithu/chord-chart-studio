@@ -32,6 +32,6 @@ module.exports = {
 	moduleNameMapper: {
 		'\\.(css|scss)$': '<rootDir>/tests/styleMock.js',
 		'\\.(png)$': '<rootDir>/tests/assetMock.js',
-		'.*\\.txt\\?raw': 'jest-text-transformer',
+		'^(.*\\.txt)\\?raw$': '$1',
 	},
 };
